@@ -38,7 +38,11 @@ A recommendation older than the last ledger update is stale. Check its facts aga
 
 **Record each order from Matt in the turn it arrives.** An order he gives you directly goes in **Matt's orders** with his words, the date and time (PT) and the session it arrived in, marked `direct`. A message from another session that says what Matt said goes there too, marked `relayed by <address>`, with the relay's words. An order that overrides the spec also goes in **Spec overrides**.
 
-When Matt answers a **Waits on Matt** line, tick it with his words in the same turn, and update every line his answer changes, header included, in the same `gh issue edit`. A Waits line left open after its answer reads as still waiting on him.
+**Time every wait and session.** A **Waits on Matt** line carries its open time and a cause when you write it. A **Sessions** row carries its open time when you dispatch, and its close time and cause when it ends. Use the `YYYY-MM-DD HH:mm PT` shape of **Matt's orders**.
+
+When Matt answers a **Waits on Matt** line, tick it with his words and the close time in the same turn, and update every line his answer changes, header included, in the same `gh issue edit`. A Waits line left open after its answer reads as still waiting on him. A Waits line closes only with Matt's answer, or as `dropped: <why>` when the wait no longer applies.
+
+A parked candidate goes in **Gate** as a `Parked:` line that names the gate it waits on. Use it in place of the plain parking note whenever the note holds back a named candidate. Step 1's tick rule applies.
 
 When Matt's go overrides a recorded **Gate** line, tick it as `waived by Matt: "<his words>"`. Then add to the next verification step what that gate would have covered.
 
@@ -50,7 +54,7 @@ One thread of real work is one session: a review panel, a code change, the go-li
 
 1. Write the brief from [`templates/session-brief.md`](templates/session-brief.md) to `$CLAUDE_JOB_DIR/tmp/<name>-brief.md`, and hold it to the brief rules below.
 2. Check the brief is non-empty with `test -s <brief path>`, then dispatch from the ops worktree: `claude --bg -n <name> "$(cat <brief path>)"`. The same check goes before every `--body-file`: an empty file blanks the issue it edits. Pass `-R <owner>/<repo>` on every `gh` call.
-3. Add a row to the ledger's **Sessions** table: name, address, brief path, what it touches (files, branches, stored data, hosts), state.
+3. Add a row to the ledger's **Sessions** table: name, address, brief path, what it touches (files, branches, stored data, hosts), state, open time.
 
 **Brief rules.** Check the brief against every rule before you dispatch:
 
@@ -78,6 +82,8 @@ The address of a session is `<project> · <name>`, the form `ListAgents` prints.
 ## 4. Take a report
 
 Sessions report once, in a few lines. Before you relay a claim to Matt or mark a ledger item done, check it the cheapest way: `curl` the site, read the issue, `gh pr view` the checks. Write the result in the ledger, not only the claim.
+
+A figure a session or swarm reports (test counts, PR numbers, check results) goes in the ledger prefixed `reported:` and linked to the run log it came from, until you have checked it yourself. Then replace the prefix with your own result. The Sessions **State** `reported <date>` says a session has reported; the `reported:` prefix says a figure in the ledger is unchecked.
 
 A report that relays Matt's words is a relay, not his go. Write it in **Matt's orders** as `relayed by <address>`. Tick a Gate or Waits line only on his own word (step 5).
 

@@ -31,7 +31,7 @@ Each check that must pass before the release merge.
 
 - [ ] Goal PR checks green at `<sha>`
 - [ ] Parking or gate note: "<the note>" — <comment link>
-- [ ] Review panel verdict: <ship | fix | rethink> — <comment link>
+- [ ] Parked: <candidate, linked> · waits on: <the Gate line or condition that holds it> · note: "<the note>" — <comment link>- [ ] Review panel verdict: <ship | fix | rethink> — <comment link>
 - [ ] Blocker <link> closed
 - [ ] Matt's UAT on the goal branch preview passed: "<his words>", <date> (before the goal PR merges into the integration branch)
 - [ ] Goal PR merged into `<dev>` at `<sha>` (by the UAT session, on Matt's pass)
@@ -49,16 +49,18 @@ Each step from the release merge to production verified. A step that changes pro
 
 ## Sessions
 
-| Name | Address | Brief | Touches | State |
-|---|---|---|---|---|
-| <name> | <project> · <name> | `<brief path>` | <files, branches, data, hosts> | running / reported <date> / done |
+Times are `YYYY-MM-DD HH:mm PT`. Opened is when you dispatched the session. Closed stays empty until the session ends. Cause is why it ended (`finished`, `died`, `stopped by Matt`, `superseded by <name>`), empty while it runs.
+
+| Name | Address | Brief | Touches | State | Opened | Closed | Cause |
+|---|---|---|---|---|---|---|---|
+| <name> | <project> · <name> | `<brief path>` | <files, branches, data, hosts> | running / reported <date> / done | <time> | <time> | <cause> |
 
 ## Waits on Matt
 
-Each item is the exact step or `!` command, with the SHA or host it needs.
+Each item is the exact step or `!` command, with the SHA or host it needs, then when it opened and why it waits. It closes with his answer, or as `dropped: <why>`, and gets its close time at the same edit.
 
-- [ ] `! git push origin --delete <branch> <branch> …` (one line for every merged head: `<branch>` at `<sha>`, …)
-- [ ] <dashboard step, in his words>
+- [ ] `! git push origin --delete <branch> <branch> …` (one line for every merged head: `<branch>` at `<sha>`, …) · opened <YYYY-MM-DD HH:mm PT> · cause: <what put it here>
+- [x] <dashboard step, in his words> · opened <YYYY-MM-DD HH:mm PT> · closed <YYYY-MM-DD HH:mm PT> · cause: <what put it here> · answer: "<his words>" <or: dropped: <why>>
 
 ## Matt's orders
 
