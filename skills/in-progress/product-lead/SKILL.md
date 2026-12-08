@@ -68,7 +68,7 @@ The ladder: wayfind → grill → prototype → spec → tickets → build → Q
 
 *(Default: the evidence and waits-on-Matt columns are a starting rule, not settled design. Tune them by lesson.)*
 
-**External preconditions.** A spec lists every precondition outside the repo that the release needs: a DNS change, an account, a vendor approval. Each one names its owner and the check that proves it is done. A spec without that list stays on the spec rung; when there are none, the spec says `External preconditions: none`. The release manager copies the list into its ledger and holds the plan on any precondition with no result.
+**External preconditions.** A spec lists every precondition outside the repo that the release needs: a DNS change, an account, a vendor approval. Each one names its owner and the check that proves it is done. A spec without that list stays on the spec rung; when there are none, the spec says `External preconditions: none`. The release manager copies the list into its ledger, and dispatches no session that depends on a precondition with no result unless Matt accepts the risk.
 
 When a release ledger is open (an issue labelled `release`), read its Sessions table before you start an audit or a review: a session that already holds the job has the answer, so read its result. Log a scope recommendation in the ledger as a **Waits on Matt** line that carries your recommended default; do not iterate it with the release manager. A change to a ticket's scope goes to the release manager's session by its address, so the ledger hears it.
 

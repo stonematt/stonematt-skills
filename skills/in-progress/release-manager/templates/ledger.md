@@ -15,13 +15,13 @@ Autonomy policy: `docs/agents/autonomy.md` at `<sha>` <or, with no file: none, s
 
 ## Preconditions
 
-Each external precondition the spec lists, with its owner and the check that proves it. A line with no result blocks every session that depends on it, unless Matt accepts the risk.
+Each external precondition the spec lists, with its owner and the check that proves it. A line with no result holds the plan (SKILL.md step 1).
 
 - [ ] <what: a DNS change, an account, a vendor approval> · owner: <who> · check: <what proves it> · result: <the check's result, date> <or: risk accepted by Matt: "<his words>", <date>>
 
 ## Spec overrides
 
-Each decision that overrides the spec, linked to the comment that made it. Every session brief carries this block whole.
+Each decision that overrides the spec, linked to the comment that made it.
 
 - <what the spec says> → <the decision>, by <who>, <date> — <comment link>
 
