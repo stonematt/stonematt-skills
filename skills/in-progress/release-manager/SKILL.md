@@ -42,9 +42,16 @@ When Matt's go overrides a recorded **Gate** line, tick it as `waived by Matt: "
 
 One thread of real work is one session: a review panel, a code change, the go-live, an ops change, a close-out. Matt must be able to switch to it.
 
-1. Write the brief from [`templates/session-brief.md`](templates/session-brief.md) to `$CLAUDE_JOB_DIR/tmp/<name>-brief.md`.
+1. Write the brief from [`templates/session-brief.md`](templates/session-brief.md) to `$CLAUDE_JOB_DIR/tmp/<name>-brief.md`, and hold it to the brief rules below.
 2. Check the brief is non-empty with `test -s <brief path>`, then dispatch from the ops worktree: `claude --bg -n <name> "$(cat <brief path>)"`. The same check goes before every `--body-file`: an empty file blanks the issue it edits. Pass `-R <owner>/<repo>` on every `gh` call.
 3. Add a row to the ledger's **Sessions** table: name, address, brief path, what it touches (files, branches, stored data, hosts), state.
+
+**Brief rules.** Check the brief against all four before you dispatch:
+
+- **Read a skill's frontmatter before the brief names it.** When it sets `disable-model-invocation`, only Matt can run it. The brief names it only as a command for Matt under "Leave for Matt" (`/<skill> <args>`), never as a step, and never as a file to read and follow.
+- **Source every fact.** Each Known-state fact carries a link to where it came from: the issue, PR, comment or commit. Check the fact against that source as you write it. A fact you cannot source stays out of the brief.
+- **A measurement asks for numbers.** A measurement brief asks for the numbers and the gap to Matt's bar, never a verdict. The verdict is Matt's.
+- **Rules go in the first brief.** Every ordering or pre-step rule goes in the brief, beside the step it guards, before you dispatch. A message to a running session can land after that step has run.
 
 **Scope is the product lead's call; you never decide it.** Dispatch a session only for a scope the product lead decided. An idea Matt raises in passing goes to the product lead as a scope question first, at the product-lead seat your brief names. When no product-lead session is live there (your brief names no seat, or `claude agents` lists no session under that name):
 
@@ -59,7 +66,7 @@ Two sessions that touch the same file, branch or stored data collide. Hold the s
 
 The address of a session is `<project> · <name>`, the form `ListAgents` prints. Use it in each brief's report line and in each `SendMessage`. The bare `-n` name does not resolve.
 
-**Done when** the session runs (`claude agents` lists it) and its ledger row is written.
+**Done when** the session runs (`claude agents` lists it) on a brief that meets all four brief rules, and its ledger row is written.
 
 ## 4. Take a report
 

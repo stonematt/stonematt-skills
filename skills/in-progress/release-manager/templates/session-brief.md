@@ -15,21 +15,23 @@ Read the autonomy policy: `git show <sha>:docs/agents/autonomy.md`. <Or, with no
 
 Product-lead seat: "<project> · <product lead name>". Send every scope question there; scope is the product lead's call. If that address does not resolve, send it to "<project> · <the session that dispatched you>".
 
-Known state (facts):
-- <what is deployed where, at which SHA>
-- <hosts, the exact ssh form, the backups that exist>
-- <what other sessions already did, and the lines that must stay unchanged>
-- <earlier failures to avoid, and why>
+Known state (facts, each with its source):
+- <what is deployed where, at which SHA> (<source: issue, PR, comment or commit link>)
+- <hosts, the exact ssh form, the backups that exist> (<source>)
+- <what other sessions already did, and the lines that must stay unchanged> (<source>)
+- <earlier failures to avoid, and why> (<source>)
 
 Steps:
 1. <Back up before you change anything: name the backup path.>
 2. <One action, then how to check it.>
-3. <Only if step 2 passes, the next one.>
+3. <Only if step 2 passes, the next one.> <A rule that must hold before this step goes here, beside it: "Before step 3, <condition>.">
 4. <Tick the done boxes on <issue>, and post a short comment.>
 
 <For a review: the seats or areas, the bar ("blocker = <what stops the release>"), and the tags blocker / fix / note.>
 
-Leave for Matt, and list each as an exact step in your report: <the dashboard steps and the denied commands, with the SHA each needs>.
+<For a measurement: what to measure, how, and Matt's bar. "Report the numbers and the gap to the bar; Matt gives the verdict.">
+
+Leave for Matt, and list each as an exact step in your report: <the dashboard steps, the denied commands with the SHA each needs, and each skill that sets `disable-model-invocation` as its command, `/<skill> <args>`>.
 
 Hard rules: <the systems this session must not write to>. Never print secret values. <If production answers 5xx after the change, roll back with <command>, then stop and report.> Merge no PR. Stop every server you started before you report, and only those. If an action is denied, stop that action and report it; do not route around it. No AI attribution in any commit, PR or comment.
 
@@ -43,6 +45,7 @@ Report back once with SendMessage to "<project> · <manager session name>": <the
 - **The autonomy policy, by SHA.** The brief points the session to the file at the release's policy SHA (the ledger's policy line, or the orchestrator's lookup before a ledger exists), so every session reads the version the release runs under (SKILL.md step 5).
 - **The product-lead seat.** One address for scope, filled by the orchestrator in each crew brief and copied by the manager into each brief it writes (orchestrator skill, step 1). A relaunch address the orchestrator sends later replaces it (SKILL.md step 3).
 - **Known state.** The manager already holds these facts. A session that finds them again spends time, and can find a different answer.
+- **Sources, pre-step rules, measurements, user-only skills.** These slots carry the brief rules (SKILL.md step 3). Each rule cost a repair loop. A false go-live fact rode unchecked into two swarm briefs. An ordering rule sent later as a message arrived 15 seconds after its step had run. A measurement brief handed Matt's verdict to the session. A session refused a user-only skill that its brief named as a step.
 - **Backup first, then check each step.** The ops sessions that worked backed up before they changed anything and checked each step before the next.
 - **Rollback.** A step that changes production names its exact rollback, so the session does not improvise one under a 5xx.
 - **A bar for reviews.** "Blocker = <what stops the release>" keeps a panel from holding the release on polish.
