@@ -29,7 +29,7 @@ Steps:
 
 <For a review: the seats or areas, the bar ("blocker = <what stops the release>"), and the tags blocker / fix / note.>
 
-<For a measurement: what to measure, how, and Matt's bar. "Report the numbers and the gap to the bar. Give no verdict; the verdict is Matt's.">
+<For a measurement: what to measure, how, and Matt's bar. "Report the numbers and the gap to the bar; Matt gives the verdict.">
 
 Leave for Matt, and list each as an exact step in your report: <the dashboard steps, the denied commands with the SHA each needs, and each skill that sets `disable-model-invocation` as its command, `/<skill> <args>`>.
 
@@ -45,10 +45,7 @@ Report back once with SendMessage to "<project> · <manager session name>": <the
 - **The autonomy policy, by SHA.** The brief points the session to the file at the release's policy SHA (the ledger's policy line, or the orchestrator's lookup before a ledger exists), so every session reads the version the release runs under (SKILL.md step 5).
 - **The product-lead seat.** One address for scope, filled by the orchestrator in each crew brief and copied by the manager into each brief it writes (orchestrator skill, step 1). A relaunch address the orchestrator sends later replaces it (SKILL.md step 3).
 - **Known state.** The manager already holds these facts. A session that finds them again spends time, and can find a different answer.
-- **A source on each fact.** The session can check a sourced fact, and the manager checks it against that source as it writes it (SKILL.md step 3, brief rules). A false fact from a go-live note once rode into two swarm briefs unchecked, and one swarm corrected it silently.
-- **Rules beside their steps.** An ordering or pre-step rule rides in the first brief, next to the step it guards. One sent later as a message arrived 15 seconds after its step had run.
-- **A measurement.** The session reports the numbers and the gap to Matt's bar. A brief that asked for the verdict on Matt's rule handed his judgement to the session.
-- **Skills Matt runs.** A skill that sets `disable-model-invocation` is user-only: the session cannot invoke it, and one named in a brief as a step was refused. The brief hands Matt its command instead.
+- **Sources, pre-step rules, measurements, user-only skills.** These slots carry the brief rules (SKILL.md step 3). Each rule cost a repair loop. A false go-live fact rode unchecked into two swarm briefs. An ordering rule sent later as a message arrived 15 seconds after its step had run. A measurement brief handed Matt's verdict to the session. A session refused a user-only skill that its brief named as a step.
 - **Backup first, then check each step.** The ops sessions that worked backed up before they changed anything and checked each step before the next.
 - **Rollback.** A step that changes production names its exact rollback, so the session does not improvise one under a 5xx.
 - **A bar for reviews.** "Blocker = <what stops the release>" keeps a panel from holding the release on polish.

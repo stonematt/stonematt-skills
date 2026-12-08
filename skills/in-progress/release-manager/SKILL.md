@@ -46,7 +46,7 @@ One thread of real work is one session: a review panel, a code change, the go-li
 2. Check the brief is non-empty with `test -s <brief path>`, then dispatch from the ops worktree: `claude --bg -n <name> "$(cat <brief path>)"`. The same check goes before every `--body-file`: an empty file blanks the issue it edits. Pass `-R <owner>/<repo>` on every `gh` call.
 3. Add a row to the ledger's **Sessions** table: name, address, brief path, what it touches (files, branches, stored data, hosts), state.
 
-**Brief rules.** Each one cost a repair loop on an earlier release. Check the brief against all four before you dispatch:
+**Brief rules.** Check the brief against all four before you dispatch:
 
 - **Read a skill's frontmatter before the brief names it.** When it sets `disable-model-invocation`, only Matt can run it. The brief names it only as a command for Matt under "Leave for Matt" (`/<skill> <args>`), never as a step, and never as a file to read and follow.
 - **Source every fact.** Each Known-state fact carries a link to where it came from: the issue, PR, comment or commit. Check the fact against that source as you write it. A fact you cannot source stays out of the brief.
