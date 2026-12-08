@@ -27,7 +27,7 @@ Vocab matches use the vault's known canonical + aliases. Ghost-file matches use 
 - `--no-ghosts` — disable ghost-file links (only annotate vocab matches). Default is ghost-on.
 - `--run-id ID` — orchestrator-supplied run ID for pre-filter cache reuse across multiple calls in the same run.
 
-**Data dir:** `<vault root>/${ANNOTATE_WIKILINKS_DIR:-.annotate-wikilinks}`. It holds the vocab cache (`vocab.json`), the optional `config.json`, and the optional `exclusions.md` override. Obsidian does not index dot folders, so the cache stays out of the graph. Set `ANNOTATE_WIKILINKS_DIR` (relative to the vault root) to keep it somewhere else, for example a folder your vault syncs with git.
+**Data dir:** `<vault root>/$ANNOTATE_WIKILINKS_DIR`. It holds the vocab cache (`vocab.json`), the optional `config.json`, and the optional `exclusions.md` override. Keep it in an ordinary folder, not a dot folder, so Obsidian Sync and git carry it with the vault. There is no default: on first run the skill proposes one and records the choice (see **First run** in Step 0).
 
 **Vocab categories (`fileClass` on each entry):**
 - `person` — first-mention linkable
@@ -127,6 +127,14 @@ One entity = one node. Collapse known surface-form variants of a product/tech to
 
 Confirm input file exists. Confirm the Obsidian CLI is reachable. Resolve the vault (`--vault`, else `$OBSIDIAN_VAULT`, else ask).
 
+**First run: no `ANNOTATE_WIKILINKS_DIR`.** `prepare-vocab.sh` exits 3 and prints `candidate:` lines, built from the vault's top-level config folders (names containing config, settings, meta or system). Then:
+
+1. Show the user the candidates and ask which to use, or for another path relative to the vault root. Do not pick one silently, even when there is only one.
+2. Record the choice in the `env` block of `~/.claude/settings.json` as `"ANNOTATE_WIKILINKS_DIR": "<path>"`. Read the file and edit only that key. The setting reaches new sessions only, so also `export ANNOTATE_WIKILINKS_DIR=<path>` for this run.
+3. Offer to copy `<skill-dir>/exclusions.md` into the new data dir and add the user's own name variants.
+
+The value is one path for every vault. A vault without that folder gets it created on its first run.
+
 **Hard input-size ceiling (MANDATORY — run FIRST, before vocab/subagent).** Step 2 re-emits the ENTIRE input through an LLM; above a few KB this hits a ~50% duplicate-body failure and Step 4 then RETRIES, doubling the cost on exactly the inputs that fail. A large transcript fed straight in can hang a caller for hours. Guard at the entry point:
 
 ```bash
@@ -157,7 +165,7 @@ The script:
 Load exclusions. The vault override replaces the skill default entirely:
 
 ```bash
-DATA_DIR="$VAULT_ROOT/${ANNOTATE_WIKILINKS_DIR:-.annotate-wikilinks}"
+DATA_DIR="$VAULT_ROOT/$ANNOTATE_WIKILINKS_DIR"
 EXCLUSIONS_FILE="$DATA_DIR/exclusions.md"
 [[ -f "$EXCLUSIONS_FILE" ]] || EXCLUSIONS_FILE="<skill-dir>/exclusions.md"
 EXCLUSIONS=$(grep -vE '^\s*(#|$)' "$EXCLUSIONS_FILE")

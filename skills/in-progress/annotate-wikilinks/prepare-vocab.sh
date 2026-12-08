@@ -13,9 +13,10 @@
 #
 # Without --text: emit the full vocab JSON to stdout.
 #
-# Data dir (cache, config, exclusions override), relative to the vault root:
-#   ${ANNOTATE_WIKILINKS_DIR:-.annotate-wikilinks}
-# A dot folder is ignored by Obsidian's index, so the cache never shows up as a note.
+# Data dir (cache, config, exclusions override): $ANNOTATE_WIKILINKS_DIR, relative
+# to the vault root. No default. When it is unset, the script lists candidate
+# folders from the vault's config folders and exits 3, so the caller confirms one
+# with the user and records it (see "First run" in SKILL.md).
 #
 # Config: <data dir>/config.json, optional. Each top-level key replaces the
 # default of the same name. See the "Configure for your vault" section of SKILL.md.
@@ -45,7 +46,22 @@ if [[ -z "$VAULT_ROOT" || ! -d "$VAULT_ROOT" ]]; then
   echo "could not resolve vault '$VAULT'" >&2; exit 1
 fi
 
-DATA_DIR="$VAULT_ROOT/${ANNOTATE_WIKILINKS_DIR:-.annotate-wikilinks}"
+if [[ -z "${ANNOTATE_WIKILINKS_DIR:-}" ]]; then
+  # Suggest <config folder>/agents/annotate-wikilinks when the vault has an agents
+  # folder there, else <config folder>/annotate-wikilinks.
+  echo "ANNOTATE_WIKILINKS_DIR is not set; confirm a data dir with the user" >&2
+  found=0
+  while IFS= read -r d; do
+    name=${d##*/}
+    if [[ -d "$d/agents" ]]; then echo "candidate: $name/agents/annotate-wikilinks"
+    else echo "candidate: $name/annotate-wikilinks"; fi
+    found=1
+  done < <(find "$VAULT_ROOT" -mindepth 1 -maxdepth 1 -type d ! -name '.*' | grep -iE '/[^/]*(config|conf|settings|meta|system)[^/]*$' | sort)
+  [[ $found -eq 1 ]] || echo "candidate: none (no config folder found at the vault root)"
+  exit 3
+fi
+
+DATA_DIR="$VAULT_ROOT/$ANNOTATE_WIKILINKS_DIR"
 CACHE_FILE="$DATA_DIR/vocab.json"
 CONFIG_FILE="$DATA_DIR/config.json"
 mkdir -p "$DATA_DIR"

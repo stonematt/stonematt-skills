@@ -1,8 +1,8 @@
 # annotate-wikilinks exclusions (default)
 #
 # Names below are skipped when first-mention-linking markdown. A vault-side
-# override at `<data dir>/exclusions.md` (default data dir: `.annotate-wikilinks/`
-# at the vault root) replaces this file entirely, so copy this file there and
+# override at `<data dir>/exclusions.md` (the folder ANNOTATE_WIKILINKS_DIR names
+# under the vault root) replaces this file entirely, so copy this file there and
 # add to it, starting with your own name.
 #
 # One name per line. Case-insensitive. Lines starting with `#` are comments.
