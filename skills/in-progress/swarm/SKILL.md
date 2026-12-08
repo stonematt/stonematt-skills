@@ -27,13 +27,15 @@ A goal's parent spec or milestone is the goal, not a ticket: out of the queue, a
 
 Lanes do two jobs: they let tickets that cannot collide run at the same time, and they let the owner read the run as a few objectives. The **dependency graph** decides what can run together; lanes only label it. Build the graph, then draw the lanes on it.
 
-**Build the dependency graph.** Its nodes are the queued tickets. An edge says one ticket runs after another, and edges come from two sources.
+**Build the dependency graph.** Its nodes are the queued tickets. An edge says one ticket runs after another, and edges come from three sources.
 
 The first is declared dependencies. A goal's tickets carry `blocked-by` edges (`/to-tickets` writes them as native GitHub links; read them with `gh api repos/<owner>/<repo>/issues/<n>/dependencies/blocked_by`). Where a repo has no native edges, read the order from the ticket bodies and say so in the run log.
 
 The second is fence collisions. Map each queued ticket to the files it will edit — from the issue bodies and the code, not from whatever handoff sent you here. Confirm every absence a map agent reports with your own `git grep` before it goes into a brief or to the user; a map's "X doesn't exist" becomes a wrong brief. Two tickets that edit the same **fenced** file get an edge between them, in build order. In a queue swarm every file is fenced, because each ticket lands on the base branch alone. In a goal swarm the fence holds only files that cannot merge by rebase: a schema and its migrations, a lockfile, a generated file. Every other shared file is safe there: lanes rebase onto the goal branch before they hand back, and your gate run after each merge (step 4) catches the semantic breaks git merges clean.
 
 Test files collide as hard as source files, and the ones you will miss are the ones that never name your file: a shared test module, a fixture typed by an interface a ticket changes (grep the type name), an end-to-end spec elsewhere that finds the component by its role or visible text (grep the tests tree for its strings).
+
+The third is shared components. A ticket that builds or adopts a component other tickets will use — a helper, a shared test, an index, a join — gets an edge to every ticket that uses it or edits its files. It lands first; the rest build on what it leaves. Draw this edge in a goal swarm too, where those files are not fenced: a rebase merges the text, but a lane that started before the adoption writes against the old shape, or writes its own copy.
 
 **Some changes cannot be fenced.** A rename, a signature change, a vocabulary fix touches every ticket's files at once. Give it an edge from every other ticket, so it runs last, on the merged result. A hub file that every ticket in a queue swarm touches needs no special case: its edges already chain those tickets in build order.
 
