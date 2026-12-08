@@ -143,7 +143,7 @@ Matt can call a review at any point.
 
 ## 7. Close: two feedback loops
 
-**Name the close-out owner.** Before this session ends with a release or a thread still open, name who closes it — the release manager's session, another named session, or Matt — and write that on the initiative's line in the brief. A thread whose owner left is a thread nobody closes.
+**Leave the open work in the brief.** When this session ends with a release or a thread still open, its last turn writes three things on each open initiative's line in the brief: the open items, the next move, and who closes it (the release manager's session, another named session, or Matt). Commit and push it. The next product lead and the release manager read the brief when they open (step 1), so this is how they pick the work up. What stays only in this session leaves with it, and a thread whose owner left is a thread nobody closes.
 
 When Matt corrects you, or a run ends with something to learn, write a lesson to `docs/product-lead/lessons.md` (shape in [`templates/lessons.md`](templates/lessons.md)). Lessons come from Matt's corrections, wrong rung inferences, panel picks he overrode, thresholds he tuned, and next moves he rejected. Skip runs with nothing to learn.
 

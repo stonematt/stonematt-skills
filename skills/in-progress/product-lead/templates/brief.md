@@ -15,6 +15,7 @@ One line each. The product lead infers the rung; write one here only when Matt o
 
 - **<initiative>** — <one line on what it is> · containers: <map #n, spec #n or docs/briefs/x.md, milestone "<name>", prototype/<name>>
 - **<initiative>** — <…> · containers: <…> · rung: <rung> (Matt, YYYY-MM-DD)
+- **<initiative>** — <…> · containers: <…> · open: <items> · next: <move> · closes: <session address | Matt> (a product lead that ended, YYYY-MM-DD)
 
 ## Where the tickets live
 
