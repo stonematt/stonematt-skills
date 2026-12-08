@@ -47,6 +47,8 @@ Its four **verbs** — implement, review, commit, merge — name skills, and a s
 
 ## Per-item loop
 
+**Tool rules, every step.** Change files with the Edit and Write tools; a Python script or shell rewrite of a file gets refused. Run every git and gh call as one plain command, with no variables, loops, pipes, `&&` chains or heredocs on the same line, and pass PR and issue bodies with `--body-file`. Name the directory on the command instead of changing into it: `git -C <path> …`, not `cd <path> && git …`. In a sibling worktree, `<path>` is your worktree for branch work and `<repo root>` for worktree housekeeping; an isolated lane's plain `git` already runs in its worktree. Point other tools the same way, with a flag such as `npm --prefix` or `uv --directory`. A worktree guard refuses the compound forms, and each refusal costs a repair loop.
+
 **a. Worktree.** Pick the variant the orchestrator launched you for.
 
 <When the lane was launched with `isolation: "worktree"`:>
@@ -64,14 +66,12 @@ A sibling of the repo root, so it lands in a pre-allowed directory — `.claude/
 ```
 git -C <repo root> fetch origin --prune
 git -C <repo root> worktree add -b fix/<slug> <repo root>-<slug> origin/<base>
-<the profile's dependency sync, run against the new worktree>
+<the profile's dependency sync, pointed at the new worktree by its directory flag>
 ```
 
 Branch straight off `origin/<base>` and leave the shared working tree alone — the other lanes are in it right now, and a `checkout` or `pull` there races them on `index.lock`. The commands above need neither. If a git command fails on a lock file, wait a few seconds and retry once.
 
 Slugs: `<slug>` (#<n>), `<slug>` (#<n>). Work with absolute paths inside that worktree from then on.
-
-**Tool rules, every step.** Change files with the Edit and Write tools, never with a Python script or a heredoc that rewrites the file. Run every git and gh call as one plain command — no variables, loops, pipes, `&&` chains or heredocs on the same line. Point git at a directory with `git -C <path> …`, never `cd <path> && git …`. Pass PR and issue bodies with `--body-file`. A worktree guard refuses the compound forms, and each refusal costs a repair loop.
 
 **b. Implement.** Read the profile's docs before designing, then work the ticket per its **implement** verb. Commit at each landmark with its **commit** verb, which groups a working tree into logical commits — a branch of three tells the reviewer what happened, where one lump at the end hides it. Where the implement skill reaches its own review-and-commit tail, hand off to steps c–f below; this lane's gates, critique, review and merge policy are stricter, and they are what land the work.
 
@@ -91,7 +91,7 @@ Run every gate in the **foreground**, with a reporter that streams, and read its
 
 Take it as far as readiness, then end your turn with the `ready-to-merge` status line, the PR number, the gate, critique and review outcomes, the head SHA pasted from `git rev-parse HEAD` output in this turn (never recalled), and the verbatim `gh pr merge` command. The orchestrator runs the merge and resumes you with the SHA; you pick up at **g**. If any command is denied, end your turn with an `escalation` status line (`reason=denied`) and that command verbatim, and let the orchestrator decide.
 
-**g. Next.** The orchestrator merges with `--delete-branch`, so the remote branch is usually gone already. Clear only what survives, and check each with its own command, run as `git -C <repo root> …` (or plain `git` when isolated): `git worktree list` for your sibling worktree, `git branch --list fix/<slug>` for the local branch, `git ls-remote --heads origin fix/<slug>` for the remote one. Remove a surviving worktree and local branch. Never run `git push origin --delete`: a remote branch that survives goes in your report's `incidents`, and the orchestrator hands its deletion to the owner. `git fetch origin --prune` is best-effort; if it is denied, carry on. Then branch the next item fresh off `origin/<base>` — a sibling worktree as in **a**, or `git checkout -b` when isolated — so it builds on what you just merged.
+**g. Next.** The orchestrator merges with `--delete-branch`, so the remote branch is usually gone already. Clear only what survives, and check each with its own command: `git worktree list` for your sibling worktree, `git branch --list fix/<slug>` for the local branch, `git ls-remote --heads origin fix/<slug>` for the remote one. Remove a surviving worktree and local branch. Never run `git push origin --delete`: a remote branch that survives goes in your report's `incidents`, and the orchestrator hands its deletion to the owner. `git fetch origin --prune` is best-effort; if it is denied, carry on. Then branch the next item fresh off `origin/<base>` — a sibling worktree as in **a**, or `git checkout -b` when isolated — so it builds on what you just merged.
 
 ## Delegate the noise, at `sonnet`
 

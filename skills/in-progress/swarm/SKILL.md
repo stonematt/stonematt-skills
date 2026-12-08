@@ -35,7 +35,7 @@ The second is fence collisions. Map each queued ticket to the files it will edit
 
 Test files collide as hard as source files, and the ones you will miss are the ones that never name your file: a shared test module, a fixture typed by an interface a ticket changes (grep the type name), an end-to-end spec elsewhere that finds the component by its role or visible text (grep the tests tree for its strings).
 
-The third is shared components. A ticket that builds or adopts a component other tickets will use — a helper, a shared test, an index, a join — gets an edge to every ticket that uses it or edits its files. It lands first; the rest build on what it leaves. Draw this edge in a goal swarm too, where those files are not fenced: a rebase merges the text, but a lane that started before the adoption writes against the old shape, or writes its own copy.
+The third is shared components. A ticket that builds or introduces a component other tickets will use — a helper, a type, an index, a UI component — gets an edge to every ticket that uses it or edits its files. It lands first; the rest build on what it leaves. Draw this edge in a goal swarm too, where those files are not fenced. A rebase merges the text there, but a lane that started before the component landed writes against the old shape.
 
 **Some changes cannot be fenced.** A rename, a signature change, a vocabulary fix touches every ticket's files at once. Give it an edge from every other ticket, so it runs last, on the merged result. A hub file that every ticket in a queue swarm touches needs no special case: its edges already chain those tickets in build order.
 
