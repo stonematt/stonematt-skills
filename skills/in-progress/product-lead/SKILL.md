@@ -43,10 +43,10 @@ Templates for each file are in [`templates/`](templates/).
 ## 1. Open
 
 1. No `docs/product-lead/brief.md` in the repo → run setup, [`SETUP.md`](SETUP.md), then come back here.
-2. Read the brief, then the unfolded lessons in `docs/product-lead/lessons.md` (entries with no `folded` mark). Apply them this run: a lesson that says "#412 is UAT, not build" overrides what the containers say.
+2. Read the brief, then the unfolded lessons in `docs/product-lead/lessons.md` (entries with no `folded` mark). Apply them this run: a lesson that says "#412 is UAT, not build" overrides what the containers say. An initiative line with `open:` and `next:` is a handoff from the last product lead (step 7): take those items up, and clear the fields once you hold them.
 3. Read `~/.claude/skills/ask-matt/SKILL.md`. It is the ladder; the rung table below only orients you. Before you name a skill as the next move, read that skill's SKILL.md. Each rung's step runs through its ladder skill (`/to-spec`, `/to-tickets`, …), never through an ad hoc `gh issue create`. A skill missing from the session's skill list may still be on disk at `~/.claude/skills/<name>/SKILL.md`, since some set `disable-model-invocation`: read the file and follow it. A skill that is not there is a question for Matt, not a reason to improvise.
 
-**Done when** you hold the brief's initiatives and every unfolded lesson.
+**Done when** you hold the brief's initiatives, every unfolded lesson and every handoff line, and each handoff you took up is cleared in a commit.
 
 ## 2. Place each initiative
 
@@ -141,9 +141,9 @@ Matt can call a review at any point.
 
 [`SETUP.md`](SETUP.md): the brief, the panel's personas drafted with Matt, the Graphify hook, the lessons file and the vault page path. Run it once per repo, or again when the brief is missing.
 
-## 7. Close: two feedback loops
+## 7. Close: the handoff and two feedback loops
 
-**Name the close-out owner.** Before this session ends with a release or a thread still open, name who closes it — the release manager's session, another named session, or Matt — and write that on the initiative's line in the brief. A thread whose owner left is a thread nobody closes.
+**Leave the open work in the brief.** When this session ends with a release or a thread still open, its last turn writes three things on each open initiative's line in the brief: `open:` items, the `next:` move, and who `closes:` it (the release manager's session, another named session, or Matt). Commit it, as you commit a folded lesson. The next product lead and the release manager read the brief when they open (step 1), so this is how they pick the work up. What stays only in this session leaves with it, and a thread whose owner left is a thread nobody closes.
 
 When Matt corrects you, or a run ends with something to learn, write a lesson to `docs/product-lead/lessons.md` (shape in [`templates/lessons.md`](templates/lessons.md)). Lessons come from Matt's corrections, wrong rung inferences, panel picks he overrode, thresholds he tuned, and next moves he rejected. Skip runs with nothing to learn.
 
@@ -154,4 +154,4 @@ Each lesson is one of two scopes, tagged in the entry:
 
 The workbench is local and never pushed, so an entry can name private repos and real issues. Before you append, read the unfolded entries in that ledger (no `folded` mark). When the same lesson already came from another project, or two entries point at one line of the skill, propose folding it to Matt. On his yes, edit the skill on a feature branch in stonematt-skills, PR into `dev`, and mark each ledger entry `folded <sha>`.
 
-**Done when** each correction this session is a lesson, each `[project]` lesson is folded, each `[skill]` lesson is a workbench entry, or you've told Matt there were none.
+**Done when** each open initiative's line carries its open items, next move and close-out owner, each correction this session is a lesson, each `[project]` lesson is folded, each `[skill]` lesson is a workbench entry, or you've told Matt there were none.

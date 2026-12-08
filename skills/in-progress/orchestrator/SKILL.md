@@ -22,7 +22,7 @@ Matt's opening line names the target ("start a release on 460", "launch an orche
    - **Swarm**: only when no release manager will dispatch it, such as a build with no deploy.
 3. Find the repo's **autonomy policy**, `docs/agents/autonomy.md` on `origin/<integration-branch>`, and the commit that last changed it (`git log -1 --format=%H origin/<integration-branch> -- docs/agents/autonomy.md`). The file is the whole policy; the release-manager skill (step 5) says how it applies and what holds without it. Tell Matt in your first message which applies: the file at its SHA, or none.
 4. Make the ops worktree if it is missing: `git worktree add --detach <repo>-ops origin/<integration-branch>`.
-5. Write one brief per crew session from the release-manager skill's `templates/session-brief.md`. Each brief names the skill to run, links the target, quotes Matt's opening words, fills the template's "Read the autonomy policy" sentence with the SHA from step 3, and lists every crew address. The report line goes to `<project> · <your name>`. Check it with `test -s`, then dispatch from the ops worktree: `claude --bg -n <name> "$(cat <brief path>)"`.
+5. Write one brief per crew session from the release-manager skill's `templates/session-brief.md`. Each brief names the skill to run, links the target, quotes Matt's opening words, fills the template's "Read the autonomy policy" sentence with the SHA from step 3, fills the template's "Product-lead seat" line with the product lead's address (cut it from the product lead's own brief), and lists every crew address. The report line goes to `<project> · <your name>`. Check it with `test -s`, then dispatch from the ops worktree: `claude --bg -n <name> "$(cat <brief path>)"`.
 6. Post the crew list. Start the heartbeat (step 3).
 
 **Done when** `claude agents` lists every crew session, the crew list is posted, and Matt has each address with its `claude attach` id and the autonomy policy that applies.
@@ -33,6 +33,7 @@ Matt's opening line names the target ("start a release on 460", "launch an orche
 - **A go stays where it lands.** A go relayed from another session is not merge authority, and the classifier denies it (`~/.claude/CLAUDE.md`, "Model Routing"). When a crew session needs Matt's go, UAT pass or judgement, hand him `claude attach <id>` for that session.
 - **"Where are we?"**: read the release manager's ledger and `claude agents`, then answer in a few lines. Leave out what is only in your memory.
 - **New work outside every crew session's job** (an infra snag, a tool Matt asks for): ask the product lead whether it is in scope, then dispatch it as its own session and add it to the crew list.
+- **A crew session asks for a product lead** (release-manager skill, step 3): write its brief and dispatch it as in step 1, item 5, add it to the crew list, and send its address to the rest of the crew.
 
 **Done when** each message from Matt is answered or delivered to its owner, and the crew list shows any session it added.
 
