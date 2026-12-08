@@ -2,7 +2,7 @@
 
 The ledger is a GitHub issue titled `Release: <initiative>`, labelled `release`, linked from the spec and the goal PR. Its body is the template below. The release manager edits the body (`gh issue edit <n> --body-file`) each time a fact lands, and reads it again on every wake.
 
-Every line a session adds or changes ends with `by: <project> · <name>`, its own address (SKILL.md step 2); the lines below show the tag only where a line has its own fields. Re-read the body before each edit. The ledger holds no friction counts: denial, guard and hand-off counts go in the retro only.
+Every line a session adds or changes ends with `by: <project> · <name>`, its own address (SKILL.md step 2); the sample lines below leave it out to stay short, except on Waits and orders. Re-read the body before each edit. The ledger holds no friction counts: denial, guard and hand-off counts go in the retro only.
 
 Keep it to facts: SHAs, URLs, issue links, check results and dates. A line is done only when the release manager has checked it, not when a session says so.
 
@@ -25,7 +25,7 @@ Each external precondition the spec lists, with its owner and the check that pro
 
 Each decision that overrides the spec, linked to the comment that made it.
 
-- <what the spec says> → <the decision>, by <who>, <date> — <comment link>
+- <what the spec says> → <the decision>, decided by <who>, <date> — <comment link>
 
 ## Gate
 
