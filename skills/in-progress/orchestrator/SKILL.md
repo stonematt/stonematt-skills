@@ -20,12 +20,12 @@ Matt's opening line names the target ("start a release on 460", "launch an orche
    - **Product lead**: always. It holds scope and judgement. Crew sessions send scope questions to it.
    - **Release manager**: when the push ends in a deploy. It owns the ledger and the merges, and it dispatches the build, fix and UAT sessions itself.
    - **Swarm**: only when no release manager will dispatch it, such as a build with no deploy.
-3. Find the repo's **autonomy policy** on `origin/<integration-branch>`: `docs/agents/autonomy.md`, or the path the repo's `CLAUDE.md` names for it. The file is the policy; you do not ask Matt for one. When it is missing, the release manager's default holds, and Matt decides each irreversible call. Say which applies in your first message to Matt, with the path.
+3. Find the repo's **autonomy policy**, `docs/agents/autonomy.md` on `origin/<integration-branch>`, and the commit that last changed it. The file is the whole policy; the release-manager skill (step 5) says how it applies and what holds without it. Tell Matt in your first message which applies: the file at its SHA, or no file.
 4. Make the ops worktree if it is missing: `git worktree add --detach <repo>-ops origin/<integration-branch>`.
-5. Write one brief per crew session from the release-manager skill's `templates/session-brief.md`. Each brief names the skill to run, links the target, quotes Matt's opening words, says "Read the autonomy policy at `<path>`" with the path from step 3 (or "No autonomy policy at `<path>`" when it is missing), and lists every crew address. The brief names the file and leaves its text there, so every session reads the same version. The report line goes to `<project> · <your name>`. Check it with `test -s`, then dispatch from the ops worktree: `claude --bg -n <name> "$(cat <brief path>)"`.
+5. Write one brief per crew session from the release-manager skill's `templates/session-brief.md`. Each brief names the skill to run, links the target, quotes Matt's opening words, fills the template's autonomy policy line with the SHA from step 3, and lists every crew address. The report line goes to `<project> · <your name>`. Check it with `test -s`, then dispatch from the ops worktree: `claude --bg -n <name> "$(cat <brief path>)"`.
 6. Post the crew list. Start the heartbeat (step 3).
 
-**Done when** `claude agents` lists every crew session, the crew list is posted, and Matt has each address with its `claude attach` id.
+**Done when** `claude agents` lists every crew session, the crew list is posted, and Matt has each address with its `claude attach` id and the autonomy policy that applies.
 
 ## 2. Relay
 

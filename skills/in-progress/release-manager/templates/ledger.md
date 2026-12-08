@@ -11,7 +11,7 @@ Started <YYYY-MM-DD>. Matt: "<his words that started the release>"
 Spec: <link> · goal PR: <link> · release PR: <link or none yet>
 Integration branch `<dev>` · release branch `<main>` · ops worktree `<path>`
 Manager session: <project> · <name>
-Autonomy policy: `<path>` at `<sha>` | none at `docs/agents/autonomy.md`: Matt decides each irreversible call
+Autonomy policy: `docs/agents/autonomy.md` at `<sha>` <or, with no file: none, so Matt decides each irreversible call>
 
 ## Gate
 
@@ -23,7 +23,7 @@ Each check that must pass before the release merge.
 - [ ] Matt's UAT on the goal branch preview passed: "<his words>", <date> (before the goal PR merges into the integration branch)
 - [ ] Goal PR merged into `<dev>` at `<sha>` (by the UAT session, on Matt's pass)
 - [ ] Release head equals a tested tree: `git diff --stat <tested-sha> <release-head>` empty
-- [ ] Matt says go: "<his words>", <date> | allowed by the autonomy policy: "<the policy's rule>"
+- [ ] Matt says go: "<his words>", <date> <or, when the policy allows the merge: allowed by the autonomy policy: "<its rule>">
 
 ## Go-live
 
