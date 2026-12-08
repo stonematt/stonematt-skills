@@ -11,6 +11,8 @@ Matt's words: "<his exact words that started this thread>". <What he was answeri
 
 Read <the runbook, e.g. docs/agents/operations.md> first, and <the issue, PR section or comment that defines the job, with links>.
 
+Read the autonomy policy: `git show <sha>:docs/agents/autonomy.md`. <Or, with no file: This repo has no autonomy policy.>
+
 Known state (facts):
 - <what is deployed where, at which SHA>
 - <hosts, the exact ssh form, the backups that exist>
@@ -36,6 +38,7 @@ Report back once with SendMessage to "<project> · <manager session name>": <the
 
 - **Start point and SHA.** Two sessions on one checkout collide. The ops worktree is detached, so each session makes its own branch.
 - **Matt's words.** The session acts on his intent. Quote it; do not turn it into a permission ("prod is authorized"). A brief that grants authority for an irreversible act can be denied at dispatch (`~/.claude/CLAUDE.md`, "Model Routing").
+- **The autonomy policy, by SHA.** The brief points the session to the file at the release's policy SHA (the ledger's policy line, or the orchestrator's lookup before a ledger exists), so every session reads the version the release runs under (SKILL.md step 5).
 - **Known state.** The manager already holds these facts. A session that finds them again spends time, and can find a different answer.
 - **Backup first, then check each step.** The ops sessions that worked backed up before they changed anything and checked each step before the next.
 - **Rollback.** A step that changes production names its exact rollback, so the session does not improvise one under a 5xx.
