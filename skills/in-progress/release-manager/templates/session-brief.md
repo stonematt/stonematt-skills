@@ -15,7 +15,7 @@ Read the autonomy policy: `git show <sha>:docs/agents/autonomy.md`. <Or, with no
 
 Product-lead seat: "<project> · <product lead name>". Send every scope question there; scope is the product lead's call. If that address does not resolve, send it to "<project> · <the session that dispatched you>".
 
-Push prefix: `<prefix>`. Start the name of every session you dispatch with it, so the release manager's sweep finds them.
+Push prefix: `<prefix>`. Your session name is `<your name>`, which starts with it. Name every session you dispatch `<your name>-<job>`, so the release manager's sweep finds it and ties it to you.
 
 Known state (facts, each with its source):
 - <what is deployed where, at which SHA> (<source: issue, PR, comment or commit link>)
@@ -41,7 +41,7 @@ Leave for Matt, and list each as an exact step in your report: <the dashboard st
 
 Hard rules: <the systems this session must not write to>. Never print secret values. <If production answers 5xx after the change, roll back with <command>, then stop and report.> Merge no PR. Stop every server you started before you report, and only those. If an action is denied, stop that action and report it; do not route around it. No AI attribution in any commit, PR or comment.
 
-Report back once with SendMessage to "<project> · <manager session name>": <the facts the manager needs to check your claims: links, SHAs, check results, diffs, what is left>. Keep it under <8–12> lines. If that address does not resolve, post the same report as a comment on the ledger issue, <ledger URL>.
+Report back once with SendMessage to "<project> · <manager session name>": <the facts the manager needs to check your claims: links, SHAs, check results, diffs, what is left>. Keep it under <8–12> lines. If that address does not resolve, post the same report as a comment on the ledger issue, <ledger URL>, ending with the line `by: <project> · <your name>`.
 ```
 
 ## Why each part is there
@@ -49,7 +49,7 @@ Report back once with SendMessage to "<project> · <manager session name>": <the
 - **Start point and SHA.** Two sessions on one checkout collide. The ops worktree is detached, so each session makes its own branch.
 - **Matt's words.** The session acts on his intent. Quote it; do not turn it into a permission ("prod is authorized"). A brief that grants authority for an irreversible act can be denied at dispatch (`~/.claude/CLAUDE.md`, "Model Routing").
 - **The autonomy policy, by SHA.** The brief points the session to the file at the release's policy SHA (the ledger's policy line, or the orchestrator's lookup before a ledger exists), so every session reads the version the release runs under (SKILL.md step 5).
-- **The product-lead seat.** One address for scope, filled by the orchestrator in each crew brief and copied by the manager into each brief it writes (orchestrator skill, step 1). A relaunch address the orchestrator sends later replaces it (SKILL.md step 3).
+- **The product-lead seat.** One address for scope, filled by the orchestrator in each crew brief and copied by the manager into each brief it writes (orchestrator skill, step 1). For what replaces it, see SKILL.md step 3, "Scope is the product lead's call".
 - **Known state.** The manager already holds these facts. A session that finds them again spends time, and can find a different answer.
 - **Sources, pre-step rules, measurements, user-only skills, spec overrides.** These slots carry the brief rules (SKILL.md step 3). Each rule cost a repair loop. A false go-live fact rode unchecked into two swarm briefs. An ordering rule sent later as a message arrived 15 seconds after its step had run. A measurement brief handed Matt's verdict to the session. A session refused a user-only skill that its brief named as a step. Scope answers that override the spec lived only in ticket comments, where a session that reads the spec never finds them; the Spec overrides block is the ledger's, copied whole.
 - **Backup first, then check each step.** The ops sessions that worked backed up before they changed anything and checked each step before the next.

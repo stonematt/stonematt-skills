@@ -43,7 +43,7 @@ Read the full issue bodies with `gh issue view <n>`. Honor every acceptance-crit
 
 <Paste the filled `PROFILE.md` here — the repo, its gates and their baseline numbers, its docs, its verbs, what it leaves unrun, how it lands. Every lane gets the same one, verbatim.>
 
-Its four **verbs** — implement, review, commit, merge — name skills, and a skill is a file: `SKILL.md` under the project's `.claude/skills/`, else `~/.claude/skills/`. Read it, follow it, follow what it points at. That reaches the ones the `Skill` tool cannot — some set `disable-model-invocation` and live only on disk — and it reads whatever version is installed the morning you run, so an upgrade between swarms arrives on its own.
+Its four **verbs** — implement, review, commit, merge — name skills, and a skill is a file: `SKILL.md` under the project's `.claude/skills/`, else `~/.claude/skills/`. Read it, follow it, follow what it points at. That reaches the ones the `Skill` tool cannot — some set `disable-model-invocation` and live only on disk — and it reads whatever version is installed the morning you run, so an upgrade between swarms arrives on its own. Reading and following a user-only skill is the rule for an unattended lane, which Matt started by running a skill himself; an attended crew session hands him the skill's command instead (release-manager skill, step 3, "Brief rules").
 
 ## Per-item loop
 

@@ -62,6 +62,9 @@ Times are `YYYY-MM-DD HH:mm PT`. Opened is when you dispatched the session. Clos
 
 Each item is the exact step or `!` command, with the SHA or host it needs, then when it opened and why it waits. It closes with his answer, or as `dropped: <why>`, and gets its close time at the same edit.
 
+A line may carry `default: <x> from <date>`: what takes effect on that date if Matt has not answered. A Gate risk carries both (SKILL.md step 4). A `Scope call:` line leaves the field out (SKILL.md step 3). A product lead's scope line carries `default: <x>` with no date: it is only a recommendation, and nothing takes effect until Matt answers.
+
+- [ ] <Gate line at risk, linked> · default: <your recommended default> from <YYYY-MM-DD> · opened <YYYY-MM-DD HH:mm PT> · cause: <the report that put it at risk> · by: <writer's address>
 - [ ] `! git push origin --delete <branch> <branch> …` (one line for every merged head: `<branch>` at `<sha>`, …) · opened <YYYY-MM-DD HH:mm PT> · cause: <what put it here> · by: <writer's address>
 - [x] <dashboard step, in his words> · opened <YYYY-MM-DD HH:mm PT> · closed <YYYY-MM-DD HH:mm PT> · cause: <what put it here> · answer: "<his words>" <or: dropped: <why>> · by: <writer's address>
 
@@ -83,5 +86,6 @@ Each order Matt gives, in his words. An order that overrides the spec also goes 
 - [ ] Product brief initiative line updated
 - [ ] Status page written
 - [ ] Every open item above is done, filed, or a Waits-on-Matt line
+- [ ] Sweep run: sessions, servers and heads gone or Waits-on-Matt lines
 - [ ] Retro run over this ledger; lessons in `docs/product-lead/lessons.md`
 ```
