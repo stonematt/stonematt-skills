@@ -4,6 +4,7 @@ Drafts not yet ready to ship. Excluded from `plugin.json` and `link-skills.sh`.
 
 | Skill | What it does |
 |---|---|
+| `annotate-wikilinks` | Apply first-mention `[[wikilinks]]` to markdown from an Obsidian vault's people, orgs and projects, plus ghost links for new proper nouns. Configurable per vault. |
 | `stone-adopt-pocock` | Adopt the Pocock skill suite into a repo — preflight, role binding, workbench. |
 | `product-lead` | Hold where each initiative in one product repo stands on the ask-matt ladder, name the next move, convene a panel of reviewer personas, and flag architecture drift. |
 | `orchestrator` | Thin keep-alive session for one push: spawns the product lead, release manager or swarm as their own sessions, relays Matt's words, relaunches any that die. |
