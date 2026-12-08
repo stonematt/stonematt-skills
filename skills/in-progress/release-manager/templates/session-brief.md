@@ -15,7 +15,7 @@ Read the autonomy policy: `git show <sha>:docs/agents/autonomy.md`. <Or, with no
 
 Product-lead seat: "<project> · <product lead name>". Send every scope question there; scope is the product lead's call. If that address does not resolve, send it to "<project> · <the session that dispatched you>".
 
-Push prefix: `<prefix>`. Start the name of every session you dispatch with it, so the close-out sweep finds them.
+Push prefix: `<prefix>`. Start the name of every session you dispatch with it, so the release manager's sweep finds them.
 
 Known state (facts, each with its source):
 - <what is deployed where, at which SHA> (<source: issue, PR, comment or commit link>)
