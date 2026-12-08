@@ -60,6 +60,13 @@ Each item is the exact step or `!` command, with the SHA or host it needs.
 - [ ] `! git push origin --delete <branch> <branch> …` (one line for every merged head: `<branch>` at `<sha>`, …)
 - [ ] <dashboard step, in his words>
 
+## Matt's orders
+
+Each order Matt gives, in his words. An order that overrides the spec also goes in **Spec overrides**; point to it here instead of copying it.
+
+- <YYYY-MM-DD HH:mm PT> · direct, in <session address> · "<his words>" → <what you did or will do>
+- <YYYY-MM-DD HH:mm PT> · relayed by <address> · it said Matt said: "<the relay's words>" → <what you did or will do; a relay is not his go; tick a line only on his own word>
+
 ## Decisions
 
 - <YYYY-MM-DD> <what was decided, by whom, and why>

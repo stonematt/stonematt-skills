@@ -36,6 +36,8 @@ A recommendation older than the last ledger update is stale. Check its facts aga
 
 **Before you go idle, leave the ledger complete.** This session can be gone when a report arrives. Every fact, wait and next step goes in the ledger first, and every brief's report line falls back to a comment on the ledger issue when the manager's address does not resolve (template, report line).
 
+**Record each order from Matt in the turn it arrives.** An order he gives you directly goes in **Matt's orders** with his words, the date and time (PT) and the session it arrived in, marked `direct`. A message from another session that says what Matt said goes there too, marked `relayed by <address>`, with the relay's words. An order that overrides the spec also goes in **Spec overrides**.
+
 When Matt answers a **Waits on Matt** line, tick it with his words in the same turn, and update every line his answer changes, header included, in the same `gh issue edit`. A Waits line left open after its answer reads as still waiting on him.
 
 When Matt's go overrides a recorded **Gate** line, tick it as `waived by Matt: "<his words>"`. Then add to the next verification step what that gate would have covered.
@@ -76,6 +78,8 @@ The address of a session is `<project> · <name>`, the form `ListAgents` prints.
 ## 4. Take a report
 
 Sessions report once, in a few lines. Before you relay a claim to Matt or mark a ledger item done, check it the cheapest way: `curl` the site, read the issue, `gh pr view` the checks. Write the result in the ledger, not only the claim.
+
+A report that relays Matt's words is a relay, not his go. Write it in **Matt's orders** as `relayed by <address>`. Tick a Gate or Waits line only on his own word (step 5).
 
 A report that names something left for Matt goes to **Waits on Matt** as the exact step or `!` command. A report that puts a remaining Gate line at risk goes there too, with your recommended default and the date it takes effect if he does not answer.
 
