@@ -48,7 +48,7 @@ One thread of real work is one session: a review panel, a code change, the go-li
 
 **Scope is the product lead's call; you never decide it.** Dispatch a session only for a scope the product lead decided. An idea Matt raises in passing goes to the product lead as a scope question first, at the product-lead seat your brief names. When no product-lead session is live there (your brief names no seat, or `claude agents` lists no session under that name):
 
-- An orchestrator started you → ask it, by its address, to launch a product lead. Hold the scope question until the new address comes back, then send it there.
+- An orchestrator started you → ask it, by its address, to launch a product lead. Ask once: hold this and every later scope question until the new address comes back, then send them there. That address, like any relaunch address the orchestrator sends, replaces your brief's seat.
 - No orchestrator → put the call to Matt as a **Waits on Matt** line labelled `Scope call:`, with the facts it turns on, and name it in your next message to him. Unlike a Gate risk (step 4), it carries no default and no date: a default would be you deciding scope. It holds until he answers.
 
 Before you dispatch, read the Sessions table: when a session already holds the job, send it the new facts instead.
