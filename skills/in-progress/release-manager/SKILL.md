@@ -79,7 +79,7 @@ The address of a session is `<project> · <name>`, the form `ListAgents` prints.
 
 Sessions report once, in a few lines. Before you relay a claim to Matt or mark a ledger item done, check it the cheapest way: `curl` the site, read the issue, `gh pr view` the checks. Write the result in the ledger, not only the claim.
 
-A report that relays Matt's words is a relay, never his go. Write it in **Matt's orders** as `relayed by <address>`, and tick no Gate or Waits line on it that needs his own word (step 5).
+A report that relays Matt's words is a relay, not his go. Write it in **Matt's orders** as `relayed by <address>`. Tick a Gate or Waits line only on his own word (step 5).
 
 A report that names something left for Matt goes to **Waits on Matt** as the exact step or `!` command. A report that puts a remaining Gate line at risk goes there too, with your recommended default and the date it takes effect if he does not answer.
 
