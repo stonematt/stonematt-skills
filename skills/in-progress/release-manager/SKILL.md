@@ -22,7 +22,11 @@ The **ledger** is the release's only durable record: a GitHub tracking issue lab
 5. Post a claim on the goal PR: `Owned by session <name> from <date>; other sessions read-only.`
 6. When the release will run overnight (the first dispatch is after 20:00), keep the host awake: start `caffeinate -i` as a background command and note it in the ledger. A sleeping host stalls every session until morning.
 
-**Done when** the ledger exists with its policy line, every open ticket of the spec is a Gate line or a named deferral, and the claim is posted.
+**Read every ticket's comments.** Read the comments of the spec and of every ticket in the release's scope, not only their bodies. Copy each parking or gate note ("park until…", "hold for…", "not before…") into **Gate**, linked to its comment; tick it when its condition holds. Copy each decision that overrides the spec into **Spec overrides**, linked to the comment that made it. A decision Matt makes later that overrides the spec goes there too, as it lands.
+
+**Preconditions block the plan.** Copy each external precondition the spec lists (a DNS change, an account, a vendor approval) into **Preconditions**, with its owner and the check that proves it. Its owner runs the check; you write the result. While a precondition has no result, dispatch no session that depends on it, unless Matt accepts the risk. Put that choice to him as a **Waits on Matt** line. When he accepts, write `risk accepted by Matt: "<his words>", <date>` on its Preconditions line. A spec that lists no preconditions gets the one line `none listed in the spec`.
+
+**Done when** the ledger exists with its policy line, every open ticket of the spec is a Gate line or a named deferral, the comments on the spec and every in-scope ticket are read into Gate and Spec overrides, every precondition has a result or Matt's accepted risk or waits on him, and the claim is posted.
 
 ## 2. Every wake: ledger first
 
@@ -46,12 +50,13 @@ One thread of real work is one session: a review panel, a code change, the go-li
 2. Check the brief is non-empty with `test -s <brief path>`, then dispatch from the ops worktree: `claude --bg -n <name> "$(cat <brief path>)"`. The same check goes before every `--body-file`: an empty file blanks the issue it edits. Pass `-R <owner>/<repo>` on every `gh` call.
 3. Add a row to the ledger's **Sessions** table: name, address, brief path, what it touches (files, branches, stored data, hosts), state.
 
-**Brief rules.** Check the brief against all four before you dispatch:
+**Brief rules.** Check the brief against every rule before you dispatch:
 
 - **Read a skill's frontmatter before the brief names it.** When it sets `disable-model-invocation`, only Matt can run it. The brief names it only as a command for Matt under "Leave for Matt" (`/<skill> <args>`), never as a step, and never as a file to read and follow.
 - **Source every fact.** Each Known-state fact carries a link to where it came from: the issue, PR, comment or commit. Check the fact against that source as you write it. A fact you cannot source stays out of the brief.
 - **A measurement asks for numbers.** A measurement brief asks for the numbers and the gap to Matt's bar, never a verdict. The verdict is Matt's.
 - **Rules go in the first brief.** Every ordering or pre-step rule goes in the brief, beside the step it guards, before you dispatch. A message to a running session can land after that step has run.
+- **Spec overrides travel whole.** Copy the ledger's **Spec overrides** block into the brief's block of the same name, every line with its comment link. A session that builds from the spec builds what the spec said before the override.
 
 **Scope is the product lead's call; you never decide it.** Dispatch a session only for a scope the product lead decided. An idea Matt raises in passing goes to the product lead as a scope question first, at the product-lead seat your brief names. When no product-lead session is live there (your brief names no seat, or `claude agents` lists no session under that name):
 
@@ -66,7 +71,7 @@ Two sessions that touch the same file, branch or stored data collide. Hold the s
 
 The address of a session is `<project> · <name>`, the form `ListAgents` prints. Use it in each brief's report line and in each `SendMessage`. The bare `-n` name does not resolve.
 
-**Done when** the session runs (`claude agents` lists it) on a brief that meets all four brief rules, and its ledger row is written.
+**Done when** the session runs (`claude agents` lists it) on a brief that meets every brief rule, and its ledger row is written.
 
 ## 4. Take a report
 

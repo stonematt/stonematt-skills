@@ -13,11 +13,24 @@ Integration branch `<dev>` · release branch `<main>` · ops worktree `<path>`
 Manager session: <project> · <name>
 Autonomy policy: `docs/agents/autonomy.md` at `<sha>` <or, with no file: none, so Matt decides each irreversible call>
 
+## Preconditions
+
+Each external precondition the spec lists, with its owner and the check that proves it. A line with no result holds the plan (SKILL.md step 1).
+
+- [ ] <what: a DNS change, an account, a vendor approval> · owner: <who> · check: <what proves it> · result: <the check's result, date> <or: risk accepted by Matt: "<his words>", <date>>
+
+## Spec overrides
+
+Each decision that overrides the spec, linked to the comment that made it.
+
+- <what the spec says> → <the decision>, by <who>, <date> — <comment link>
+
 ## Gate
 
 Each check that must pass before the release merge.
 
 - [ ] Goal PR checks green at `<sha>`
+- [ ] Parking or gate note: "<the note>" — <comment link>
 - [ ] Review panel verdict: <ship | fix | rethink> — <comment link>
 - [ ] Blocker <link> closed
 - [ ] Matt's UAT on the goal branch preview passed: "<his words>", <date> (before the goal PR merges into the integration branch)
