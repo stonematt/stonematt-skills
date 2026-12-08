@@ -46,7 +46,7 @@ Templates for each file are in [`templates/`](templates/).
 2. Read the brief, then the unfolded lessons in `docs/product-lead/lessons.md` (entries with no `folded` mark). Apply them this run: a lesson that says "#412 is UAT, not build" overrides what the containers say. An initiative line with `open:` and `next:` is a handoff from the last product lead (step 7): take those items up, and clear the fields once you hold them.
 3. Read `~/.claude/skills/ask-matt/SKILL.md`. It is the ladder; the rung table below only orients you. Before you name a skill as the next move, read that skill's SKILL.md. Each rung's step runs through its ladder skill (`/to-spec`, `/to-tickets`, …), never through an ad hoc `gh issue create`. A skill missing from the session's skill list may still be on disk at `~/.claude/skills/<name>/SKILL.md`, since some set `disable-model-invocation`: read the file and follow it. A skill that is not there is a question for Matt, not a reason to improvise.
 
-**Done when** you hold the brief's initiatives and every unfolded lesson.
+**Done when** you hold the brief's initiatives, every unfolded lesson and every handoff line, and each handoff you took up is cleared in a commit.
 
 ## 2. Place each initiative
 

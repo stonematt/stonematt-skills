@@ -41,7 +41,7 @@ Report back once with SendMessage to "<project> · <manager session name>": <the
 - **Start point and SHA.** Two sessions on one checkout collide. The ops worktree is detached, so each session makes its own branch.
 - **Matt's words.** The session acts on his intent. Quote it; do not turn it into a permission ("prod is authorized"). A brief that grants authority for an irreversible act can be denied at dispatch (`~/.claude/CLAUDE.md`, "Model Routing").
 - **The autonomy policy, by SHA.** The brief points the session to the file at the release's policy SHA (the ledger's policy line, or the orchestrator's lookup before a ledger exists), so every session reads the version the release runs under (SKILL.md step 5).
-- **The product-lead seat.** One address for scope, filled by the orchestrator in each crew brief and copied by the manager into each brief it writes; cut it from the product lead's own brief. A relaunch address the orchestrator sends later replaces it (SKILL.md step 3).
+- **The product-lead seat.** One address for scope, filled by the orchestrator in each crew brief and copied by the manager into each brief it writes (orchestrator skill, step 1). A relaunch address the orchestrator sends later replaces it (SKILL.md step 3).
 - **Known state.** The manager already holds these facts. A session that finds them again spends time, and can find a different answer.
 - **Backup first, then check each step.** The ops sessions that worked backed up before they changed anything and checked each step before the next.
 - **Rollback.** A step that changes production names its exact rollback, so the session does not improvise one under a 5xx.
