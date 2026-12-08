@@ -86,6 +86,6 @@ Each order Matt gives, in his words. An order that overrides the spec also goes 
 - [ ] Product brief initiative line updated
 - [ ] Status page written
 - [ ] Every open item above is done, filed, or a Waits-on-Matt line
-- [ ] Sweep run: sessions, servers and heads gone or Waits lines
+- [ ] Sweep run: sessions, servers and heads gone or Waits-on-Matt lines
 - [ ] Retro run over this ledger; lessons in `docs/product-lead/lessons.md`
 ```

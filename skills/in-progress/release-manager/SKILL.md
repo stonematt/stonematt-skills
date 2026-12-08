@@ -29,7 +29,7 @@ The **ledger** is the release's only durable record: a GitHub tracking issue lab
 
 **Preconditions block the plan.** Copy each external precondition the spec lists (a DNS change, an account, a vendor approval) into **Preconditions**, with its owner and the check that proves it. Its owner runs the check; you write the result. While a precondition has no result, dispatch no session that depends on it, unless Matt accepts the risk. Put that choice to him as a **Waits on Matt** line. When he accepts, write `risk accepted by Matt: "<his words>", <date>` on its Preconditions line. A spec that lists no preconditions gets the one line `none listed in the spec`.
 
-**Done when** the ledger exists with its policy line, every open ticket of the spec is a Gate line or a named deferral, the comments on the spec and every in-scope ticket are read into Gate and Spec overrides, every precondition has a result or Matt's accepted risk or waits on him, and the claim is posted.
+**Done when** the ledger exists with its policy line, every handoff item is in it, every open ticket of the spec is a Gate line or a named deferral, the comments on the spec and every in-scope ticket are read into Gate and Spec overrides, every precondition has a result or Matt's accepted risk or waits on him, and the claim is posted.
 
 ## 2. Every wake: ledger first
 
@@ -58,7 +58,7 @@ When Matt's go overrides a recorded **Gate** line, tick it as `waived by Matt: "
 One thread of real work is one session: a review panel, a code change, the go-live, an ops change, a close-out. Matt must be able to switch to it.
 
 1. Write the brief from [`templates/session-brief.md`](templates/session-brief.md) to `$CLAUDE_JOB_DIR/tmp/<name>-brief.md`, and hold it to the brief rules below.
-2. Check the brief is non-empty with `test -s <brief path>`, then dispatch from the ops worktree: `claude --bg -n <name> "$(cat <brief path>)"`. Start each `<name>` with the **push prefix**, so the sweep (step 6) finds it. The push prefix is `rel-<target number>-`, the spec, goal or issue the push carries, such as `rel-460-`; when your brief names one, use that. The same check goes before every `--body-file`: an empty file blanks the issue it edits. Pass `-R <owner>/<repo>` on every `gh` call.
+2. Check the brief is non-empty with `test -s <brief path>`, then dispatch from the ops worktree: `claude --bg -n <name> "$(cat <brief path>)"`. Start each `<name>` with the **push prefix**, so the sweep (step 6) finds it. The push prefix is `rel-<target number>-`, the spec, goal or issue the push carries, such as `rel-460-`; when your brief names one, use that. Fill the brief's "Push prefix" line with the prefix and this `<name>`, so the session names its sub-sessions from it. The same check goes before every `--body-file`: an empty file blanks the issue it edits. Pass `-R <owner>/<repo>` on every `gh` call.
 3. Add a row to the ledger's **Sessions** table: name, address, brief path, what it touches (files, branches, stored data, hosts), state, open time, and your address in `By`.
 
 **Brief rules.** Check the brief against every rule before you dispatch:

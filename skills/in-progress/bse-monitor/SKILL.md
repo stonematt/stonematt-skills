@@ -72,7 +72,7 @@ The timestamp must be less than a minute old. An older one means another session
 
 **c. Dispatch one fresh subagent.** Use `model: sonnet` and `isolation: "worktree"`. The brief carries the issue URL, the dispatch notes, and this task:
 1. Create a descriptive task branch for the issue from the tip of the integration branch.
-2. Follow the recipe. For an implement path, read that `SKILL.md` and follow it, with every skill it points at. It sets `disable-model-invocation`, so the `Skill` tool cannot load it; read the file. Reading and following it is the rule for this unattended sweep, which Matt started by running `/bse-monitor` himself; an attended crew session hands him the skill's command instead (release-manager skill, step 3). For `fallback`, read `DISPATCH-FALLBACK.md` and follow it; the brief gives its absolute path, because the subagent cannot see this skill's folder.
+2. Follow the recipe. For an implement path, read that `SKILL.md` and follow it, with every skill it points at. It sets `disable-model-invocation`, so the `Skill` tool cannot load it; read the file. Reading and following it is the rule for this unattended sweep, which Matt started by running `/bse-monitor` himself; an attended crew session hands him the skill's command instead (release-manager skill, step 3, "Brief rules"). For `fallback`, read `DISPATCH-FALLBACK.md` and follow it; the brief gives its absolute path, because the subagent cannot see this skill's folder.
 3. Run every gate in the dispatch notes and fix what fails.
 4. Push the branch, open a PR into the integration branch, and report the PR number, the reviewed head SHA, the gate results and any screenshots.
 
