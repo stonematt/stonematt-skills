@@ -55,7 +55,7 @@ When Matt's go overrides a recorded **Gate** line, tick it as `waived by Matt: "
 One thread of real work is one session: a review panel, a code change, the go-live, an ops change, a close-out. Matt must be able to switch to it.
 
 1. Write the brief from [`templates/session-brief.md`](templates/session-brief.md) to `$CLAUDE_JOB_DIR/tmp/<name>-brief.md`, and hold it to the brief rules below.
-2. Check the brief is non-empty with `test -s <brief path>`, then dispatch from the ops worktree: `claude --bg -n <name> "$(cat <brief path>)"`. The same check goes before every `--body-file`: an empty file blanks the issue it edits. Pass `-R <owner>/<repo>` on every `gh` call.
+2. Check the brief is non-empty with `test -s <brief path>`, then dispatch from the ops worktree: `claude --bg -n <name> "$(cat <brief path>)"`. Start each `<name>` with the **push prefix**, so the sweep (step 6) finds it: the prefix your brief names, else `rel-<spec number>-`. The same check goes before every `--body-file`: an empty file blanks the issue it edits. Pass `-R <owner>/<repo>` on every `gh` call.
 3. Add a row to the ledger's **Sessions** table: name, address, brief path, what it touches (files, branches, stored data, hosts), state, open time, and your address in `By`.
 
 **Brief rules.** Check the brief against every rule before you dispatch:
@@ -113,9 +113,20 @@ The release ends when every Close line is ticked:
 - The product brief's initiative line shows the release.
 - The status page is written (product-lead skill, step 4).
 - Every open ledger item is done, filed as an issue, or a Waits-on-Matt line. Nothing is left in the session only.
-- Merged head branches are gone. List every PR head of the release still on the remote and hand Matt one `!` command that deletes them all, each SHA recorded beside it. When the repo does not auto-delete head branches on merge, ask him once whether to turn that on.
+- The sweep below has run, and each thing it could not remove is a Waits-on-Matt line.
 - A retro is run over the whole ledger, not over this session's context. Its corrections go to `docs/product-lead/lessons.md` as lessons, tagged `[project]` or `[skill]`. A `[skill]` lesson names the skill it is about — `release-manager`, `product-lead` or another one — and is reported to that skill's workbench ledger, `~/.claude/skill-workbench/<skill>/feedback.md`, as the product-lead skill's step 7 describes. A close-out brief names both steps.
 - The retro counts the friction the release had, and these counts live only in the retro, never in the ledger. A **denial** is a call the classifier or a permission refused. A **guard** is a call a hook or rule stopped before it ran. A **hand-off** is a step passed to Matt as a command.
+
+**Sweep.** Run it once the other Close lines are ticked, or when Matt says to clean up. It covers the sessions on the Sessions table and what they left behind. When an orchestrator started you, it runs these same steps over its crew after you hand back (orchestrator skill, step 4); you sweep only your own Sessions rows.
+
+1. **List.** `claude agents --json --all` prints every session, finished ones included. Keep each entry whose `name` starts with the push prefix (step 3) and is on the Sessions table. A name that matches but is not on the table, or whose `startedAt` falls before the ledger opened, was not started for this release: leave it.
+2. **Stop.** `claude stop <id>` each kept session that is still live.
+3. **Servers.** For each kept session, `pgrep -fl <its cwd>` lists the processes whose command line names its worktree; add a `pgrep -fl <port>` for each port its Touches cell names. `kill <pid>` each dev or preview server on those lists. Leave every other server running.
+4. **Wakeups.** Cancel each cron job and scheduled wakeup this session made, and stop the `caffeinate` from step 1.
+5. **Remove.** For each kept session that is done or stopped, check its `cwd` worktree first: `git -C <cwd> status --porcelain` prints nothing, and `git -C <cwd> log --branches --not --remotes --oneline` prints nothing. Then `claude rm <id>`, which drops the session from the agent view and deletes its worktree when that is safe. A worktree that fails the check, or a `claude rm` that refuses and prints a `--discard-unpushed` or `--force-remove-worktree` value, stays: write it to **Waits on Matt** with that value, and pass neither flag yourself. Last, remove the ops worktree once no live session's `cwd` is inside it: `git worktree remove <repo>-ops`.
+6. **Branches.** List every PR head of the release still on the remote. Check each tip SHA is on the release branch: `git merge-base --is-ancestor <sha> origin/<release-branch>`. Hand Matt one `!` command that deletes them all, each SHA recorded beside it, as a **Waits on Matt** line (step 5, "Guards and denials"). A tip that is not on the release branch stays off the command and gets its own Waits line. When the repo does not auto-delete head branches on merge, ask him once whether to turn that on.
+
+Write each removal to the Sessions table as the row's close time and cause, and tick the sweep's Close line when every kept session is removed or waits on Matt.
 
 Then close the ledger issue with a one-paragraph result, close the claim, and hand back to the product lead.
 
