@@ -4,7 +4,7 @@ What one repo answers once. Re-run the gates and the probe every swarm; those tw
 
 ---
 
-**Repo** `stonematt/stonematt-skills` · root `/Users/mstone/src/github.com/stonematt/stonematt-skills` · base branch `dev` (integration; `main` is release). Installed skills serve from a worktree pinned to `origin/dev` (`~/.local/share/stonematt-skills/live`), so anything merged to `dev` goes live in every session — prefer goal swarms.
+**Repo** `stonematt/stonematt-skills` · root `~/src/github.com/stonematt/stonematt-skills` · base branch `dev` (integration; `main` is release). Installed skills serve from a worktree pinned to `origin/dev` (`~/.local/share/stonematt-skills/live`), so anything merged to `dev` goes live in every session — prefer goal swarms.
 
 **Ready label** `status: ready` (with the `afk` flag). Every queued issue still takes the finish-alone test; AI triage-brief comments supersede issue bodies.
 
