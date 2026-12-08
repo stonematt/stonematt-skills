@@ -46,7 +46,12 @@ One thread of real work is one session: a review panel, a code change, the go-li
 2. Check the brief is non-empty with `test -s <brief path>`, then dispatch from the ops worktree: `claude --bg -n <name> "$(cat <brief path>)"`. The same check goes before every `--body-file`: an empty file blanks the issue it edits. Pass `-R <owner>/<repo>` on every `gh` call.
 3. Add a row to the ledger's **Sessions** table: name, address, brief path, what it touches (files, branches, stored data, hosts), state.
 
-Dispatch a session only for a decided scope. An idea Matt raises in passing goes to the product lead as a scope question first. Before you dispatch, read the Sessions table: when a session already holds the job, send it the new facts instead.
+**You never decide scope.** Dispatch a session only for a scope the product lead decided. An idea Matt raises in passing goes to the product lead as a scope question first, at the product-lead seat your brief names. When no product-lead session is live at that address (`claude agents` does not list it, or there is none):
+
+1. An orchestrator started you → ask it, by its address, to launch a product lead. Hold the scope question until the new address comes back, then send it there.
+2. No orchestrator → put the call to Matt as a **Waits on Matt** line labelled `Scope call:`, with the facts it turns on. It takes no default and no date; it holds until he answers.
+
+Before you dispatch, read the Sessions table: when a session already holds the job, send it the new facts instead.
 
 Two sessions that touch the same file, branch or stored data collide. Hold the second one until the first lands.
 
