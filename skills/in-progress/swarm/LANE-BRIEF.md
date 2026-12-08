@@ -12,7 +12,7 @@ You are **link <k> of <total> in Lane <X>** of a <N>-lane swarm landing the read
 This swarm lands the goal "<goal>" on its goal branch, `<base>`. Every branch you cut starts from `<base>`, and every PR you open targets it; the owner lands `<base>` into `<base branch>` as one PR once the goal is whole.
 
 <When k > 1:>
-This lane's earlier links have merged: <#n → what it left: the module, helper or component, and where>. Build on what they left; do not rebuild it.
+This lane's earlier links have merged: <#n → what it left: the module, helper or component, and where>. Build on what they left; do not rebuild it. Import a helper they named; never write a second copy of it, even a small one.
 
 <When N > 1 in a goal swarm:>
 Other lanes are building on `<base>` in parallel, and you may share files with them: <the hub files, and which lanes touch them>. Keep your edits to a shared file narrow and additive, so a rebase merges them. The fenced files are `<fenced files, e.g. the schema and its migrations>`; <your lane owns them | Lane <Y> owns them>. If a fix genuinely requires a fenced file you do not own, stop and escalate.
@@ -130,7 +130,7 @@ swarm: escalation issue=<n> reason=<fence | unsatisfiable | red-gate | already-d
 swarm: queue-done
 ```
 
-`ready-to-merge` ends step **f**, and it is a claim the orchestrator acts on without checking your work: send it only when this link ran **c** and **e** (and **d** for UI) on its final head, and every acceptance criterion is met. A criterion you cannot meet — even one only a fenced file could satisfy — makes the turn an `escalation`, never a `ready-to-merge` with a note. `escalation` ends every stop and every denied command. `queue-done` ends your last item, after its step **g**. It says this link is done; whether the lane is done is the orchestrator's call, made in the run log.
+`ready-to-merge` ends step **f**, and it is a claim the orchestrator acts on without checking your work: send it only when this link ran **c** and **e** (and **d** for UI) on its final head, and every acceptance criterion is met. A small diff does not skip **e**: the report's `review_findings` names each reviewer that ran, and the orchestrator sends back a link that names none. A criterion you cannot meet — even one only a fenced file could satisfy — makes the turn an `escalation`, never a `ready-to-merge` with a note. `escalation` ends every stop and every denied command. `queue-done` ends your last item, after its step **g**. It says this link is done; whether the lane is done is the orchestrator's call, made in the run log.
 
 ## Report
 
@@ -146,7 +146,7 @@ items:
     merge_sha: <sha or pending>
     critique: <one line, or n/a when no UI changed>
     gates: <numbers, e.g. "tests 612 passed; types ok">
-    review_findings: {fixed: <n>, held: <n>}
+    review_findings: {reviewers: [<each reviewer the review verb ran, by name>], fixed: <n>, held: <n>}
     design_call: <one line, with its reason>
 left: <what the next link can build on: new modules, helpers, components, with paths; or none>
 incidents:   # anything that cost a repair loop or a human: denial, permission prompt, lock retry, fence pressure
