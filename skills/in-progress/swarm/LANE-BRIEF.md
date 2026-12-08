@@ -151,7 +151,11 @@ items:
 left: <what the next link can build on: new modules, helpers, components, with paths; or none>
 incidents:   # anything that cost a repair loop or a human: denial, permission prompt, lock retry, fence pressure
   - <kind>: <one line, verbatim command where there was one>
+brief_false:   # each statement in this brief, the issue or the profile that you found false; [] when none
+  - "<the statement>: <what you found instead>"
 stop_reason: <queue-done | fence | unsatisfiable | red-gate | already-done | denied>   # the status line's values
 ```
+
+Fill `brief_false` on every report. A stale fact, a missing file, a wrong ordering claim all belong there. Write `brief_false: []` when you found none. The orchestrator logs each entry so the next brief is right.
 
 Then, separately, every **held finding** — what you found already broken and deliberately left alone, because it sat outside your fence or outside the ticket. A sibling bug, a test that proves less than it claims, a doc your change made incomplete. Name each with its file and line, and say which. That list is the handoff, not an afterthought — and it should not contain anything you could have fixed yourself.
