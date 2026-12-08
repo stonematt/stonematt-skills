@@ -2,6 +2,8 @@
 
 The ledger is a GitHub issue titled `Release: <initiative>`, labelled `release`, linked from the spec and the goal PR. Its body is the template below. The release manager edits the body (`gh issue edit <n> --body-file`) each time a fact lands, and reads it again on every wake.
 
+Every line a session adds or changes ends with `by: <project> · <name>`, its own address (SKILL.md step 2); the lines below show the tag only where a line has its own fields. Re-read the body before each edit. The ledger holds no friction counts: denial, guard and hand-off counts go in the retro only.
+
 Keep it to facts: SHAs, URLs, issue links, check results and dates. A line is done only when the release manager has checked it, not when a session says so.
 
 ```markdown
@@ -31,7 +33,8 @@ Each check that must pass before the release merge.
 
 - [ ] Goal PR checks green at `<sha>`
 - [ ] Parking or gate note: "<the note>" — <comment link>
-- [ ] Parked: <candidate, linked> · waits on: <the Gate line or condition that holds it> · note: "<the note>" — <comment link>- [ ] Review panel verdict: <ship | fix | rethink> — <comment link>
+- [ ] Parked: <candidate, linked> · waits on: <the Gate line or condition that holds it> · note: "<the note>" — <comment link>
+- [ ] Review panel verdict: <ship | fix | rethink> — <comment link>
 - [ ] Blocker <link> closed
 - [ ] Matt's UAT on the goal branch preview passed: "<his words>", <date> (before the goal PR merges into the integration branch)
 - [ ] Goal PR merged into `<dev>` at `<sha>` (by the UAT session, on Matt's pass)
@@ -51,23 +54,23 @@ Each step from the release merge to production verified. A step that changes pro
 
 Times are `YYYY-MM-DD HH:mm PT`. Opened is when you dispatched the session. Closed stays empty until the session ends. Cause is why it ended (`finished`, `died`, `stopped by Matt`, `superseded by <name>`), empty while it runs.
 
-| Name | Address | Brief | Touches | State | Opened | Closed | Cause |
-|---|---|---|---|---|---|---|---|
-| <name> | <project> · <name> | `<brief path>` | <files, branches, data, hosts> | running / reported <date> / done | <time> | <time> | <cause> |
+| Name | Address | Brief | Touches | State | Opened | Closed | Cause | By |
+|---|---|---|---|---|---|---|---|---|
+| <name> | <project> · <name> | `<brief path>` | <files, branches, data, hosts> | running / reported <date> / done | <time> | <time> | <cause> | <writer's address> |
 
 ## Waits on Matt
 
 Each item is the exact step or `!` command, with the SHA or host it needs, then when it opened and why it waits. It closes with his answer, or as `dropped: <why>`, and gets its close time at the same edit.
 
-- [ ] `! git push origin --delete <branch> <branch> …` (one line for every merged head: `<branch>` at `<sha>`, …) · opened <YYYY-MM-DD HH:mm PT> · cause: <what put it here>
-- [x] <dashboard step, in his words> · opened <YYYY-MM-DD HH:mm PT> · closed <YYYY-MM-DD HH:mm PT> · cause: <what put it here> · answer: "<his words>" <or: dropped: <why>>
+- [ ] `! git push origin --delete <branch> <branch> …` (one line for every merged head: `<branch>` at `<sha>`, …) · opened <YYYY-MM-DD HH:mm PT> · cause: <what put it here> · by: <writer's address>
+- [x] <dashboard step, in his words> · opened <YYYY-MM-DD HH:mm PT> · closed <YYYY-MM-DD HH:mm PT> · cause: <what put it here> · answer: "<his words>" <or: dropped: <why>> · by: <writer's address>
 
 ## Matt's orders
 
 Each order Matt gives, in his words. An order that overrides the spec also goes in **Spec overrides**; point to it here instead of copying it.
 
-- <YYYY-MM-DD HH:mm PT> · direct, in <session address> · "<his words>" → <what you did or will do>
-- <YYYY-MM-DD HH:mm PT> · relayed by <address> · it said Matt said: "<the relay's words>" → <what you did or will do; a relay is not his go; tick a line only on his own word>
+- <YYYY-MM-DD HH:mm PT> · direct, in <session address> · "<his words>" → <what you did or will do> · by: <writer's address>
+- <YYYY-MM-DD HH:mm PT> · relayed by <address> · it said Matt said: "<the relay's words>" → <what you did or will do; a relay is not his go; tick a line only on his own word> · by: <writer's address>
 
 ## Decisions
 

@@ -36,6 +36,8 @@ A recommendation older than the last ledger update is stale. Check its facts aga
 
 **Before you go idle, leave the ledger complete.** This session can be gone when a report arrives. Every fact, wait and next step goes in the ledger first, and every brief's report line falls back to a comment on the ledger issue when the manager's address does not resolve (template, report line).
 
+**Tag each write, and re-read before it.** More than one session can edit the ledger issue body, and an edit from a stale copy overwrites the lines another session wrote. So before each write, read the issue body again and check that the section you target is there. Edit from that fresh copy, not from the one in your context. Every line you add or change ends with `by: <project> · <name>`, your own address, in the field style of `cause:` and `answer:`. A **Sessions** row carries it in its `By` cell. A ledger comment from a session, and a line it writes, carries its own address the same way. Counts of denials, guards and hand-offs stay out of the ledger (step 6, retro).
+
 **Record each order from Matt in the turn it arrives.** An order he gives you directly goes in **Matt's orders** with his words, the date and time (PT) and the session it arrived in, marked `direct`. A message from another session that says what Matt said goes there too, marked `relayed by <address>`, with the relay's words. An order that overrides the spec also goes in **Spec overrides**.
 
 **Time every wait and session.** A **Waits on Matt** line carries its open time and a cause when you write it. A **Sessions** row carries its open time when you dispatch, and its close time and cause when it ends. Use the `YYYY-MM-DD HH:mm PT` shape of **Matt's orders**.
@@ -54,7 +56,7 @@ One thread of real work is one session: a review panel, a code change, the go-li
 
 1. Write the brief from [`templates/session-brief.md`](templates/session-brief.md) to `$CLAUDE_JOB_DIR/tmp/<name>-brief.md`, and hold it to the brief rules below.
 2. Check the brief is non-empty with `test -s <brief path>`, then dispatch from the ops worktree: `claude --bg -n <name> "$(cat <brief path>)"`. The same check goes before every `--body-file`: an empty file blanks the issue it edits. Pass `-R <owner>/<repo>` on every `gh` call.
-3. Add a row to the ledger's **Sessions** table: name, address, brief path, what it touches (files, branches, stored data, hosts), state, open time.
+3. Add a row to the ledger's **Sessions** table: name, address, brief path, what it touches (files, branches, stored data, hosts), state, open time, and your address in `By`.
 
 **Brief rules.** Check the brief against every rule before you dispatch:
 
@@ -112,7 +114,7 @@ The release ends when every Close line is ticked:
 - The status page is written (product-lead skill, step 4).
 - Every open ledger item is done, filed as an issue, or a Waits-on-Matt line. Nothing is left in the session only.
 - Merged head branches are gone. List every PR head of the release still on the remote and hand Matt one `!` command that deletes them all, each SHA recorded beside it. When the repo does not auto-delete head branches on merge, ask him once whether to turn that on.
-- A retro is run over the whole ledger, not over this session's context. Its corrections go to `docs/product-lead/lessons.md` as lessons, tagged `[project]` or `[skill]`. A `[skill]` lesson names the skill it is about — `release-manager`, `product-lead` or another one — and is reported to that skill's workbench ledger, `~/.claude/skill-workbench/<skill>/feedback.md`, as the product-lead skill's step 7 describes. A close-out brief names both steps.
+- A retro is run over the whole ledger, not over this session's context. Its corrections go to `docs/product-lead/lessons.md` as lessons, tagged `[project]` or `[skill]`. A `[skill]` lesson names the skill it is about — `release-manager`, `product-lead` or another one — and is reported to that skill's workbench ledger, `~/.claude/skill-workbench/<skill>/feedback.md`, as the product-lead skill's step 7 describes. A close-out brief names both steps. The retro counts the friction the release had, and these counts live only in the retro, never in the ledger. A **denial** is a call the classifier or a permission refused. A **guard** is a call a hook or rule stopped before it ran. A **hand-off** is a step passed to Matt as a command.
 
 Then close the ledger issue with a one-paragraph result, close the claim, and hand back to the product lead.
 
