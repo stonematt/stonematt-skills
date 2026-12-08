@@ -21,6 +21,10 @@ Known state (facts, each with its source):
 - <what other sessions already did, and the lines that must stay unchanged> (<source>)
 - <earlier failures to avoid, and why> (<source>)
 
+Spec overrides (each replaces what the spec says; follow it over the spec):
+- <what the spec says> → <the decision> (<comment link>)
+<Or: none.>
+
 Steps:
 1. <Back up before you change anything: name the backup path.>
 2. <One action, then how to check it.>
@@ -45,7 +49,7 @@ Report back once with SendMessage to "<project> · <manager session name>": <the
 - **The autonomy policy, by SHA.** The brief points the session to the file at the release's policy SHA (the ledger's policy line, or the orchestrator's lookup before a ledger exists), so every session reads the version the release runs under (SKILL.md step 5).
 - **The product-lead seat.** One address for scope, filled by the orchestrator in each crew brief and copied by the manager into each brief it writes (orchestrator skill, step 1). A relaunch address the orchestrator sends later replaces it (SKILL.md step 3).
 - **Known state.** The manager already holds these facts. A session that finds them again spends time, and can find a different answer.
-- **Sources, pre-step rules, measurements, user-only skills.** These slots carry the brief rules (SKILL.md step 3). Each rule cost a repair loop. A false go-live fact rode unchecked into two swarm briefs. An ordering rule sent later as a message arrived 15 seconds after its step had run. A measurement brief handed Matt's verdict to the session. A session refused a user-only skill that its brief named as a step.
+- **Sources, pre-step rules, measurements, user-only skills, spec overrides.** These slots carry the brief rules (SKILL.md step 3). Each rule cost a repair loop. A false go-live fact rode unchecked into two swarm briefs. An ordering rule sent later as a message arrived 15 seconds after its step had run. A measurement brief handed Matt's verdict to the session. A session refused a user-only skill that its brief named as a step. Scope answers that override the spec lived only in ticket comments, where a session that reads the spec never finds them; the Spec overrides block is the ledger's, copied whole.
 - **Backup first, then check each step.** The ops sessions that worked backed up before they changed anything and checked each step before the next.
 - **Rollback.** A step that changes production names its exact rollback, so the session does not improvise one under a 5xx.
 - **A bar for reviews.** "Blocker = <what stops the release>" keeps a panel from holding the release on polish.
