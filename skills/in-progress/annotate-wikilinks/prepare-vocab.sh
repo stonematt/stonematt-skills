@@ -3,6 +3,7 @@
 #
 # Usage:
 #   prepare-vocab.sh [--vault NAME] [--refresh] [--ttl HOURS] [--text FILE]
+#   prepare-vocab.sh [--vault NAME] --print-data-dir
 #
 # --vault    Obsidian vault name. Falls back to $OBSIDIAN_VAULT. No other default:
 #            with neither set, exits 2 so the caller asks the user.
@@ -11,12 +12,20 @@
 # --text     Path to a markdown/text file. Pre-filter vocab to entries whose
 #            canonical or alias matches the text (case-insensitive, whole-word).
 #
+# --print-data-dir  Print the resolved data dir (relative to the vault root) and exit.
+#
 # Without --text: emit the full vocab JSON to stdout.
 #
-# Data dir (cache, config, exclusions override): $ANNOTATE_WIKILINKS_DIR, relative
-# to the vault root. No default. When it is unset, the script lists candidate
-# folders from the vault's config folders and exits 3, so the caller confirms one
-# with the user and records it (see "First run" in SKILL.md).
+# Data dir (cache, config, exclusions override), relative to the vault root.
+# Resolved in this order:
+#   1. $ANNOTATE_WIKILINKS_DIR: an explicit override for this run.
+#   2. $ANNOTATE_WIKILINKS_DIRS: a lookup map, "vault=path;vault=path". An entry
+#      whose folder no longer exists is ignored with a warning.
+#   3. Discovery: the one folder named annotate-wikilinks in the vault, outside
+#      dot folders. Prints "record: <vault>=<path>" to stderr so the caller can
+#      add it to the map.
+# With no folder found, or several, exits 3 with "candidate:" lines on stdout so
+# the caller confirms one with the user (see "First run" in SKILL.md).
 #
 # Config: <data dir>/config.json, optional. Each top-level key replaces the
 # default of the same name. See the "Configure for your vault" section of SKILL.md.
@@ -28,6 +37,7 @@ VAULT="${OBSIDIAN_VAULT:-}"
 REFRESH=0
 TTL_HOURS=24
 TEXT_FILE=""
+PRINT_DIR=0
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
@@ -35,6 +45,7 @@ while [[ $# -gt 0 ]]; do
     --refresh) REFRESH=1; shift ;;
     --ttl)     TTL_HOURS="$2"; shift 2 ;;
     --text)    TEXT_FILE="$2"; shift 2 ;;
+    --print-data-dir) PRINT_DIR=1; shift ;;
     *) echo "unknown flag: $1" >&2; exit 2 ;;
   esac
 done
@@ -46,22 +57,48 @@ if [[ -z "$VAULT_ROOT" || ! -d "$VAULT_ROOT" ]]; then
   echo "could not resolve vault '$VAULT'" >&2; exit 1
 fi
 
-if [[ -z "${ANNOTATE_WIKILINKS_DIR:-}" ]]; then
-  # Suggest <config folder>/agents/annotate-wikilinks when the vault has an agents
-  # folder there, else <config folder>/annotate-wikilinks.
-  echo "ANNOTATE_WIKILINKS_DIR is not set; confirm a data dir with the user" >&2
-  found=0
-  while IFS= read -r d; do
-    name=${d##*/}
-    if [[ -d "$d/agents" ]]; then echo "candidate: $name/agents/annotate-wikilinks"
-    else echo "candidate: $name/annotate-wikilinks"; fi
-    found=1
-  done < <(find "$VAULT_ROOT" -mindepth 1 -maxdepth 1 -type d ! -name '.*' | grep -iE '/[^/]*(config|conf|settings|meta|system)[^/]*$' | sort)
-  [[ $found -eq 1 ]] || echo "candidate: none (no config folder found at the vault root)"
-  exit 3
+REL_DIR="${ANNOTATE_WIKILINKS_DIR:-}"
+
+if [[ -z "$REL_DIR" && -n "${ANNOTATE_WIKILINKS_DIRS:-}" ]]; then
+  IFS=';' read -ra pairs <<< "$ANNOTATE_WIKILINKS_DIRS"
+  for pair in "${pairs[@]}"; do
+    [[ "${pair%%=*}" == "$VAULT" ]] || continue
+    if [[ -d "$VAULT_ROOT/${pair#*=}" ]]; then REL_DIR="${pair#*=}"
+    else echo "map entry $pair: folder missing; falling back to discovery" >&2; fi
+    break
+  done
 fi
 
-DATA_DIR="$VAULT_ROOT/$ANNOTATE_WIKILINKS_DIR"
+if [[ -z "$REL_DIR" ]]; then
+  found=()
+  while IFS= read -r d; do found+=("${d#"$VAULT_ROOT"/}"); done < <(
+    find "$VAULT_ROOT" -mindepth 1 -name '.*' -prune -o -type d -name annotate-wikilinks -print | sort)
+  if [[ ${#found[@]} -eq 1 ]]; then
+    REL_DIR="${found[0]}"
+    echo "record: $VAULT=$REL_DIR" >&2
+  elif [[ ${#found[@]} -gt 1 ]]; then
+    echo "several annotate-wikilinks folders in vault '$VAULT'; confirm one with the user" >&2
+    printf 'candidate: %s\n' "${found[@]}"
+    exit 3
+  else
+    # First run. Suggest <config folder>/agents/annotate-wikilinks when the config
+    # folder has an agents folder, else <config folder>/annotate-wikilinks.
+    echo "no annotate-wikilinks folder in vault '$VAULT'; confirm a data dir with the user" >&2
+    n=0
+    while IFS= read -r d; do
+      name=${d##*/}
+      if [[ -d "$d/agents" ]]; then echo "candidate: $name/agents/annotate-wikilinks"
+      else echo "candidate: $name/annotate-wikilinks"; fi
+      n=1
+    done < <(find "$VAULT_ROOT" -mindepth 1 -maxdepth 1 -type d ! -name '.*' | grep -iE '/[^/]*(config|conf|settings|meta|system)[^/]*$' | sort)
+    [[ $n -eq 1 ]] || echo "candidate: none (no config folder found at the vault root)"
+    exit 3
+  fi
+fi
+
+if [[ $PRINT_DIR -eq 1 ]]; then echo "$REL_DIR"; exit 0; fi
+
+DATA_DIR="$VAULT_ROOT/$REL_DIR"
 CACHE_FILE="$DATA_DIR/vocab.json"
 CONFIG_FILE="$DATA_DIR/config.json"
 mkdir -p "$DATA_DIR"
