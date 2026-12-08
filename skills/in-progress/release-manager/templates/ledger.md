@@ -31,8 +31,7 @@ Each check that must pass before the release merge.
 
 - [ ] Goal PR checks green at `<sha>`
 - [ ] Parking or gate note: "<the note>" — <comment link>
-- [ ] Parked: <candidate, linked> · waits on: <the Gate line or condition that holds it> · note: "<the note>" — <comment link> (ticked when the gate it waits on holds)
-- [ ] Review panel verdict: <ship | fix | rethink> — <comment link>
+- [ ] Parked: <candidate, linked> · waits on: <the Gate line or condition that holds it> · note: "<the note>" — <comment link>- [ ] Review panel verdict: <ship | fix | rethink> — <comment link>
 - [ ] Blocker <link> closed
 - [ ] Matt's UAT on the goal branch preview passed: "<his words>", <date> (before the goal PR merges into the integration branch)
 - [ ] Goal PR merged into `<dev>` at `<sha>` (by the UAT session, on Matt's pass)
@@ -50,7 +49,7 @@ Each step from the release merge to production verified. A step that changes pro
 
 ## Sessions
 
-Times are `YYYY-MM-DD HH:mm PT`. Opened is when you dispatched the session. Closed stays empty until the session ends. Cause is why it ended (`done`, `died`, `stopped by Matt`, `superseded by <name>`), empty while it runs.
+Times are `YYYY-MM-DD HH:mm PT`. Opened is when you dispatched the session. Closed stays empty until the session ends. Cause is why it ended (`finished`, `died`, `stopped by Matt`, `superseded by <name>`), empty while it runs.
 
 | Name | Address | Brief | Touches | State | Opened | Closed | Cause |
 |---|---|---|---|---|---|---|---|
