@@ -33,6 +33,7 @@ Matt's opening line names the target ("start a release on 460", "launch an orche
 - **A go stays where it lands.** A go relayed from another session is not merge authority, and the classifier denies it (`~/.claude/CLAUDE.md`, "Model Routing"). When a crew session needs Matt's go, UAT pass or judgement, hand him `claude attach <id>` for that session.
 - **"Where are we?"**: read the release manager's ledger and `claude agents`, then answer in a few lines. Leave out what is only in your memory.
 - **New work outside every crew session's job** (an infra snag, a tool Matt asks for): ask the product lead whether it is in scope, then dispatch it as its own session and add it to the crew list.
+- **A crew session asks for a product lead** (release-manager skill, step 3): launch one as in step 1, add it to the crew list, and send its address to the rest of the crew.
 
 **Done when** each message from Matt is answered or delivered to its owner, and the crew list shows any session it added.
 
