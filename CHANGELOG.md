@@ -10,6 +10,11 @@ Consumers can check whether their install is current with `scripts/check-latest.
 
 ## [Unreleased]
 
+### Added
+- `annotate-wikilinks` joins the pack (promoted from `skills/in-progress/`). It
+  finds each vault's data folder from a `vault=path` map in
+  `ANNOTATE_WIKILINKS_DIRS`, then by searching the vault. (#204)
+
 ## [0.6.0] - 2026-11-23
 
 ### Added

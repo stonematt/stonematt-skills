@@ -4,6 +4,7 @@ Daily non-code workflow tools.
 
 | Skill | Description |
 |---|---|
+| [annotate-wikilinks](./annotate-wikilinks/SKILL.md) | First-mention `[[wikilinks]]` for markdown from an Obsidian vault's people, orgs and projects, plus ghost links for new proper nouns. Each vault keeps its data in its own synced folder. |
 | [obsidian-quick-capture](./obsidian-quick-capture/SKILL.md) | One-call capture into an Obsidian vault inbox from any project — no template, minimal frontmatter, first-mention wikilinks. |
 | [stone-ai-sniff-test](./stone-ai-sniff-test/SKILL.md) | Self-review checklist that catches AI-generated tells in drafted prose before a human sees it. |
 | [stone-client-report](./stone-client-report/SKILL.md) | Executive-level summary of product changes since a given date — SOW-aware, business-value framing. |
