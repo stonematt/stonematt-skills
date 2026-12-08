@@ -43,12 +43,13 @@ Idle sessions get removed. In Mosaic the release manager ended its turn at 22:40
 - When work runs past 20:00, start `caffeinate -i` as a background command and note it in the crew list.
 - Every 30 minutes while any crew session is live (the `loop` skill, self-paced), compare `claude agents --json` with the crew list.
 - A crew session that is missing, or idle with open work: relaunch it from a **resume brief**. That brief is its first brief plus the current ledger state, with "you replace `<old address>`". Send the new address to the rest of the crew.
-- A crew session is **hung** when its status is `busy` and its transcript has not changed for 15 minutes, unless Matt sets another limit. The transcript is `~/.claude/projects/*/<sessionId>.jsonl`; read its last change with `stat -f %m`. Its job's `state.json` changes only when the session's state does, so it ages while the session works. `busy` with a fresh transcript is a live session: a turn, or a background command such as a dev server, is still running. Tell Matt about a hung session in one line, with its `claude attach <id>`.
-- A crew session stuck on one failure for two heartbeats (red CI, a cap hit): dispatch a troubleshooting session for it, then tell Matt in one line.
+- A crew session is **hung** when its `status` is `busy` and its transcript has not changed for 15 minutes, unless Matt sets another limit. The transcript is `~/.claude/projects/*/<sessionId>.jsonl`, with `sessionId` from the session's `claude agents --json` entry. `stat -f %m` gives its last change in epoch seconds. Read the transcript, not `~/.claude/jobs/<id>/state.json`: that file changes only when the session's state does, so it ages while the session works.
+- A crew session that is `busy` with a fresh transcript is live: a turn, or a background command such as a dev server, is still running. Leave it be. `busy` alone is never a hang and never a relaunch.
+- A crew session stuck on one failure for two heartbeats (red CI, a cap hit): dispatch a troubleshooting session for it.
 
-Report to Matt only what changed since your last report: a relaunch, a hung or stuck session, a new item that waits on him. A heartbeat that changed nothing sends nothing. When every open item waits on Matt, send him one reminder that lists them, then stay quiet until he acts. The heartbeat keeps running through the quiet, so relaunches still happen.
+**Reports.** Tell Matt only what changed since your last report, one line each: a relaunch, a session that turned hung (with its `claude attach <id>`), a troubleshooting dispatch, a new item that waits on him. When every open item waits on Matt, that report is one reminder that lists them all. Then stay quiet until Matt sends a message or a crew session's state changes. The heartbeat checks go on through the quiet, so relaunches still happen.
 
-**Done when** each heartbeat ends with every crew session live, relaunched, or reported to Matt, and Matt has heard each change once.
+**Done when** each heartbeat ends with every crew session live, relaunched, or reported to Matt, and each report names a change Matt has not heard.
 
 ## 4. End
 
