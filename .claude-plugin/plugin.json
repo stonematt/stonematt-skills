@@ -1,6 +1,6 @@
 {
   "name": "stonematt-skills",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "Matt Stone's cross-surface stone-* skill pack — commit, merge, settings promotion, AI sniff test, client report, and dev journaling.",
   "author": {
     "name": "Matt Stone",
@@ -14,9 +14,11 @@
     "./skills/engineering/stone-commit",
     "./skills/engineering/stone-merge",
     "./skills/engineering/stone-promote-settings",
+    "./skills/productivity/annotate-wikilinks",
     "./skills/productivity/obsidian-quick-capture",
     "./skills/productivity/stone-ai-sniff-test",
     "./skills/productivity/stone-client-report",
+    "./skills/productivity/summarize-transcript",
     "./skills/personal/stone-journal",
     "./skills/personal/stone-journal-status"
   ]

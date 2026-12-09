@@ -16,6 +16,8 @@ A reusable quality gate for written content. Run this on any draft before it lea
 
 The crude AI tells (delve, tapestry, "navigate the complexities of") are mostly gone from current frontier models. The new failure mode isn't "sounds like a robot." It's "sounds like a capable freelancer who's never met the author." Generic-but-competent. Structurally tidy. Voice-flat. This skill is calibrated for that.
 
+The test judges how the copy reads, not who wrote it. Prose cannot reveal how much a model touched a draft, so every finding names a passage and its effect on a reader.
+
 This skill is voice-neutral. It does not impose a tone, register, or aesthetic. It flags patterns that read as machine-generated regardless of subject. Skills that wrap this one (e.g. `make-screed` for counterculture posts, `lithos-email` for consulting comms) layer their own voice rules on top.
 
 ## When to Run
@@ -25,7 +27,7 @@ This skill is voice-neutral. It does not impose a tone, register, or aesthetic. 
 - When the user explicitly asks for a sniff test, smell test, or "does this sound AI."
 - As a step inside another skill that needs a quality gate.
 
-If a draft fails more than two of the primary checks below, don't patch individual sentences. The voice is off. Step back and rewrite from the intent, not from an outline.
+If a draft fails more than three of the primary checks below, don't patch individual sentences. The voice is off. Step back and rewrite from the intent, not from an outline.
 
 ## Primary Checks (the ones that still matter)
 
@@ -60,6 +62,18 @@ Models hedge into abstraction unless pushed. Replace generic with concrete:
 - "A wide variety of stakeholders" → "Three engineers, two PMs, the VP of marketing."
 
 If a sentence describes magnitude or quality without a number, name, or specific instance, ask whether it can be made specific. If it can, do it.
+
+### Unearned claims
+
+A broad takeaway rests on facts the piece has already shown. Trace each one back to its support. When the link is missing, name it: which fact would let the reader watch the takeaway happen? "The team is now agent-ready" needs the step where the new record lets someone take a specific action. When the link is there, keep the abstraction. It is doing work.
+
+### Compressed meaning
+
+Read each hook, subtitle, and summary once, at reading speed, without reconstructing what the writer meant. A sentence that folds several causal steps into one line makes the reader decode it. Name the steps it skips before proposing a rewrite. This is the buried lede's opposite: the point is up front but packed too tight to open on one read.
+
+### Echoed claims
+
+Track claims across the whole piece, not repeated words. When the opening and the outcome make the same point, the second mention adds new evidence or goes. A reworded echo is resolution addiction at piece scale: the thesis restated as the conclusion.
 
 ### Section silhouette
 
@@ -119,7 +133,7 @@ When fixing what you find:
 - Break rhythm on purpose. Start a sentence with "And" or "But" sometimes.
 - Be specific. Numbers, names, exact quotes, real instances.
 - Use contractions. "Don't" not "do not." "It's" not "it is."
-- Let the reader connect dots. Don't explain every implication.
+- Let the reader connect dots between facts. Each sentence still opens on one read.
 - Read it out loud. If it sounds like a person talking to a smart friend, you're there.
 
 ## Calibration
@@ -128,9 +142,13 @@ Different contexts have different voice expectations on top of these mechanics. 
 
 If invoked standalone (no wrapping skill, no user-supplied voice doc), apply the checks neutrally and ask the user to confirm tonal questions before rewriting.
 
+**Protected material.** Check a distinctive phrase against the author's voice guidance and the surrounding piece before flagging it. Unusual, polished, or brand vocabulary that the voice calls for belongs to the author. Keep it, even when it hits the lexical backstop. Specific facts, firsthand observations, and verified quotes are protected too. A rewrite works around them and carries them through intact, even when they sit inside polished copy.
+
 ## Output
 
 When this skill runs as a check, produce one of two outcomes:
 
 1. **Pass.** Confirm the draft cleared the checks. Note any judgment calls made.
-2. **Findings.** List violations by category, starting with primary checks. Quote the offending passage. Propose a rewrite. Don't rewrite the whole draft unless asked. Surface the tells, fix the worst, let the user decide the rest.
+2. **Findings.** List violations by check, starting with primary checks. For each, quote the passage, say what it does to a reader (where they stall, what they doubt, what they already read), then propose a rewrite. Don't rewrite the whole draft unless asked. Surface the tells, fix the worst, let the user decide the rest.
+
+The verdict covers the copy. It never estimates how much of the draft a model wrote.
