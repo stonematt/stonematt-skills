@@ -63,6 +63,18 @@ Skills load namespaced as `/stonematt-skills:stone-commit` (natural-language
 triggers like "commit this" are unchanged). Claude Code only — Codex and opencode
 have no plugin system, so use the npx path above for those.
 
+### Claude Code on the web (cloud sessions)
+
+A cloud session starts from a fresh container, so nothing on the Mac reaches it. Paste this into the cloud environment's **Setup script** (the environment menu in the session title bar, then Edit). Each new session then gets this pack, Matt Pocock's skills, and the cloud copy of the user-scope `CLAUDE.md`:
+
+```bash
+git clone -q --depth 1 --branch dev https://github.com/stonematt/stonematt-skills.git /tmp/stonematt-skills \
+  && bash /tmp/stonematt-skills/cloud/install.sh
+exit 0
+```
+
+[`cloud/install.sh`](./cloud/install.sh) says what it copies; [`cloud/user-CLAUDE.md`](./cloud/user-CLAUDE.md) is the cloud `CLAUDE.md`. It tracks `dev`, as the local install does. The setup script runs when a container is built, so a change reaches the next fresh session.
+
 ### claude.ai chat app — desktop, web, mobile
 
 claude.ai (the chat app — **not** the Claude Code desktop app above) has no CLI

@@ -10,6 +10,11 @@ Consumers can check whether their install is current with `scripts/check-latest.
 
 ## [Unreleased]
 
+### Added
+- `cloud/install.sh` and `cloud/user-CLAUDE.md` set up a Claude Code on the web
+  session: this pack, Matt Pocock's skills (pinned), and the cloud copy of the
+  user-scope `CLAUDE.md`, from a cloud environment's setup script. (#228)
+
 ### Fixed
 - `stone-merge` and `stone-commit` work in cloud sessions, where only `gh api`
   runs: `stone-merge/CLOUD.md` and `stone-commit/PR.md` give the REST
