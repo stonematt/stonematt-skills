@@ -11,6 +11,9 @@ Consumers can check whether their install is current with `scripts/check-latest.
 ## [Unreleased]
 
 ### Added
+- `summarize-transcript` joins the pack: a genre-aware transcript summary
+  (call, YouTube, lecture, memo) with a cache and optional per-vault template
+  overrides, found the same way `annotate-wikilinks` finds its data folder.
 - `annotate-wikilinks` joins the pack (promoted from `skills/in-progress/`). It
   finds each vault's data folder from a `vault=path` map in
   `ANNOTATE_WIKILINKS_DIRS`, then by searching the vault. (#204)

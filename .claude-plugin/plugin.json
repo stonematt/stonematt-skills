@@ -18,6 +18,7 @@
     "./skills/productivity/obsidian-quick-capture",
     "./skills/productivity/stone-ai-sniff-test",
     "./skills/productivity/stone-client-report",
+    "./skills/productivity/summarize-transcript",
     "./skills/personal/stone-journal",
     "./skills/personal/stone-journal-status"
   ]
