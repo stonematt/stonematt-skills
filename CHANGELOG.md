@@ -10,13 +10,31 @@ Consumers can check whether their install is current with `scripts/check-latest.
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-08
+
 ### Added
 - `summarize-transcript` joins the pack: a genre-aware transcript summary
   (call, YouTube, lecture, memo) with a cache and optional per-vault template
-  overrides, found the same way `annotate-wikilinks` finds its data folder.
+  overrides, found the same way `annotate-wikilinks` finds its data folder. (#225)
 - `annotate-wikilinks` joins the pack (promoted from `skills/in-progress/`). It
   finds each vault's data folder from a `vault=path` map in
-  `ANNOTATE_WIKILINKS_DIRS`, then by searching the vault. (#204)
+  `ANNOTATE_WIKILINKS_DIRS`, then by searching the vault. (#204, #224)
+- In-progress skills `orchestrator` (a thin keep-alive session that spawns the
+  release crew, #184) and `stone-retro` (wraps the upstream retro with house
+  sources and filing, #186).
+- `scripts/live-skills.sh` serves installed skills from a worktree pinned to
+  `dev`. (#187)
+
+### Changed
+- `stone-ai-sniff-test` checks claims and judges the copy, not authorship. (#189)
+
+### Fixed
+- `stone-merge` back-merges the release branch tip into `dev`. (#185)
+- `stone-commit` closes the gaps a PR run had to guess at. (#183)
+- `swarm` goal PRs no longer close unbuilt tickets, and links no longer skip
+  review. (#190)
+- `release-manager` readies the UAT preview before dispatch and `product-lead`
+  stops work skipping rungs. (#191)
 
 ## [0.6.0] - 2026-11-23
 
