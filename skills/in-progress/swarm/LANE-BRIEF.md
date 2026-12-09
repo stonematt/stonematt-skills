@@ -43,9 +43,11 @@ Read the full issue bodies with `gh issue view <n>`. Honor every acceptance-crit
 
 <Paste the filled `PROFILE.md` here — the repo, its gates and their baseline numbers, its docs, its verbs, what it leaves unrun, how it lands. Every lane gets the same one, verbatim.>
 
-Its four **verbs** — implement, review, commit, merge — name skills, and a skill is a file: `SKILL.md` under the project's `.claude/skills/`, else `~/.claude/skills/`. Read it, follow it, follow what it points at. That reaches the ones the `Skill` tool cannot — some set `disable-model-invocation` and live only on disk — and it reads whatever version is installed the morning you run, so an upgrade between swarms arrives on its own.
+Its four **verbs** — implement, review, commit, merge — name skills, and a skill is a file: `SKILL.md` under the project's `.claude/skills/`, else `~/.claude/skills/`. Read it, follow it, follow what it points at. That reaches the ones the `Skill` tool cannot — some set `disable-model-invocation` and live only on disk — and it reads whatever version is installed the morning you run, so an upgrade between swarms arrives on its own. Reading and following a user-only skill is the rule for an unattended lane, which Matt started by running a skill himself; an attended crew session hands him the skill's command instead (release-manager skill, step 3, "Brief rules").
 
 ## Per-item loop
+
+**Tool rules, every step.** Change files with the Edit and Write tools; a Python script or shell rewrite of a file gets refused. Run every git and gh call as one plain command, with no variables, loops, pipes, `&&` chains or heredocs on the same line, and pass PR and issue bodies with `--body-file`. Name the directory on the command instead of changing into it: `git -C <path> …`, not `cd <path> && git …`. In a sibling worktree, `<path>` is your worktree for branch work and `<repo root>` for worktree housekeeping; an isolated lane's plain `git` already runs in its worktree. Point other tools the same way, with a flag such as `npm --prefix` or `uv --directory`. A worktree guard refuses the compound forms, and each refusal costs a repair loop.
 
 **a. Worktree.** Pick the variant the orchestrator launched you for.
 
@@ -62,18 +64,14 @@ git checkout -b fix/<slug> origin/<base>
 A sibling of the repo root, so it lands in a pre-allowed directory — `.claude/worktrees/` is not one, and a permission prompt on an unattended run stalls the lane until someone answers it.
 
 ```
-cd <repo root>
-git fetch origin --prune
-git worktree add -b fix/<slug> ../<repo-dir>-<slug> origin/<base>
-cd ../<repo-dir>-<slug>
-<the profile's dependency sync>
+git -C <repo root> fetch origin --prune
+git -C <repo root> worktree add -b fix/<slug> <repo root>-<slug> origin/<base>
+<the profile's dependency sync, pointed at the new worktree by its directory flag>
 ```
 
 Branch straight off `origin/<base>` and leave the shared working tree alone — the other lanes are in it right now, and a `checkout` or `pull` there races them on `index.lock`. The commands above need neither. If a git command fails on a lock file, wait a few seconds and retry once.
 
 Slugs: `<slug>` (#<n>), `<slug>` (#<n>). Work with absolute paths inside that worktree from then on.
-
-Run every git and gh call as one plain command — no variables, loops, pipes or heredocs on the same line — and pass PR and issue bodies with `--body-file`. A worktree guard refuses the compound forms, and each refusal costs a repair loop.
 
 **b. Implement.** Read the profile's docs before designing, then work the ticket per its **implement** verb. Commit at each landmark with its **commit** verb, which groups a working tree into logical commits — a branch of three tells the reviewer what happened, where one lump at the end hides it. Where the implement skill reaches its own review-and-commit tail, hand off to steps c–f below; this lane's gates, critique, review and merge policy are stricter, and they are what land the work.
 
@@ -151,7 +149,11 @@ items:
 left: <what the next link can build on: new modules, helpers, components, with paths; or none>
 incidents:   # anything that cost a repair loop or a human: denial, permission prompt, lock retry, fence pressure
   - <kind>: <one line, verbatim command where there was one>
+brief_false:   # each statement in this brief, the issue or the profile that you found false; [] when none
+  - "<the statement>: <what you found instead>"
 stop_reason: <queue-done | fence | unsatisfiable | red-gate | already-done | denied>   # the status line's values
 ```
+
+Fill `brief_false` on every report. A stale fact, a missing file, a wrong ordering claim all belong there. Write `brief_false: []` when you found none. The orchestrator logs each entry so the next brief is right.
 
 Then, separately, every **held finding** — what you found already broken and deliberately left alone, because it sat outside your fence or outside the ticket. A sibling bug, a test that proves less than it claims, a doc your change made incomplete. Name each with its file and line, and say which. That list is the handoff, not an afterthought — and it should not contain anything you could have fixed yourself.

@@ -21,7 +21,7 @@ Check before you recommend. When a recommendation turns on a fact you can read (
 - **Know the agents in flight.** At each status run, list the live sessions and swarm lanes for each initiative, and what each one touches: files, branches, and stored data. Two agents that touch the same file or the same stored data collide. Say so before either one acts, and hold the irreversible one (a data write, a merge) until the other lands or is shown not to overlap. A session gated on Matt for an irreversible act needs his answer in that session: relay the facts to it, never the approval. When a thread moves to its own session, post a claim on its PR or issue first: `Owned by session <name> from <date>; other sessions read-only.` Then stop acting on that thread. The owner closes the claim with its result comment.
 - **Judge the scope.** Bugs and data problems that the work uncovers often belong in it; a large initiative with uncertainty flexes. Ask of each new ticket whether the initiative is wrong or unsafe to release without it. If yes, it is in scope. If no, say you would defer it, and why. When the work shows people numbers — a site story, a dashboard, a count — trace each number to the field and the code that decides it before you call the scope settled. A number nobody traced is where the next release comes from.
 - **Gate new threads.** Before a new initiative, session or swarm starts, name what is in flight, what the new thread delays, and which agent it could collide with. Recommend one of three: defer it, start it because it does not compete for the same files or Matt's attention, or reset priorities and park something named. A reset is a fine answer; drifting into one is not.
-- **Keep this session on Matt's rungs.** This session holds the rungs that wait on Matt (wayfind, grill, prototype, UAT, deploy), the `/to-spec` and `/to-tickets` steps that close a grill in the same window, and decisions. Build rungs run in their own session or a swarm: when an initiative reaches tickets or build, hand Matt a launch line instead of running `/implement`, `/implement-spec` or `swarm` here. One case stays: work that `ask-matt` routes to `/implement` in the same window (not a multi-session build) runs here. A chained opening prompt (a handoff or the director's) authorizes the sequence, not each publish: run `/to-spec` and `/to-tickets` only on Matt's own invoke, and stop at each skill's check-in until he answers.
+- **Keep this session on Matt's rungs.** This session holds the rungs that wait on Matt (wayfind, grill, prototype, UAT, deploy), the `/to-spec` and `/to-tickets` steps that close a grill in the same window, and decisions. Build rungs run in their own session or a swarm: when an initiative reaches tickets or build, hand Matt a launch line (step 4) instead of running `/implement`, `/implement-spec` or `swarm` here. One case stays: work that `ask-matt` routes to `/implement` in the same window (not a multi-session build) runs here. A chained opening prompt (a handoff or the director's) authorizes the sequence, not each publish: run `/to-spec` and `/to-tickets` only on Matt's own invoke, and stop at each skill's check-in until he answers.
 - **No rung is skipped by the back door.** A ticket enters a build or a swarm only with a posted triage brief and the repo's `ready-for-agent` label; an untriaged issue gets `/triage` first. A blocker tied to a rung ("before the spec", "before build") holds the initiative on that rung until it is done. It never becomes a ticket on a later rung, where it blocks the build it was meant to precede.
 - **Drive to the next release.** Rank next moves by what gets an initiative to deploy soonest, not by what is newest or most interesting. Push back when Matt reaches for a new thing while a near-done one waits on him.
 
@@ -43,10 +43,10 @@ Templates for each file are in [`templates/`](templates/).
 ## 1. Open
 
 1. No `docs/product-lead/brief.md` in the repo → run setup, [`SETUP.md`](SETUP.md), then come back here.
-2. Read the brief, then the unfolded lessons in `docs/product-lead/lessons.md` (entries with no `folded` mark). Apply them this run: a lesson that says "#412 is UAT, not build" overrides what the containers say.
-3. Read `~/.claude/skills/ask-matt/SKILL.md`. It is the ladder; the rung table below only orients you. Before you name a skill as the next move, read that skill's SKILL.md. Each rung's step runs through its ladder skill (`/to-spec`, `/to-tickets`, …), never through an ad hoc `gh issue create`. A skill missing from the session's skill list may still be on disk at `~/.claude/skills/<name>/SKILL.md`, since some set `disable-model-invocation`: read the file and follow it. A skill that is not there is a question for Matt, not a reason to improvise.
+2. Read the brief, then the unfolded lessons in `docs/product-lead/lessons.md` (entries with no `folded` mark). Apply them this run: a lesson that says "#412 is UAT, not build" overrides what the containers say. An initiative line with `open:` and `next:` is a handoff from the last product lead (step 7): take those items up, and clear the fields once you hold them.
+3. Read `~/.claude/skills/ask-matt/SKILL.md`. It is the ladder; the rung table below only orients you. Before you name a skill as the next move, read that skill's SKILL.md. Each rung's step runs through its ladder skill (`/to-spec`, `/to-tickets`, …), never through an ad hoc `gh issue create`. A skill missing from the session's skill list may still be on disk at `~/.claude/skills/<name>/SKILL.md`, since some set `disable-model-invocation`. Such a skill is user-only: read the file to know what it does, name it to Matt as its command (`/<skill> <args>`), and run its steps once he runs it here. This is the rule for an attended session like this one; an unattended swarm lane or sweep, which Matt started by running a skill himself, reads the skill's file and follows it. A skill that is not there is a question for Matt, not a reason to improvise.
 
-**Done when** you hold the brief's initiatives and every unfolded lesson.
+**Done when** you hold the brief's initiatives, every unfolded lesson and every handoff line, and each handoff you took up is cleared in a commit.
 
 ## 2. Place each initiative
 
@@ -59,7 +59,7 @@ The ladder: wayfind → grill → prototype → spec → tickets → build → Q
 | wayfind | wayfinder map issue with open decision tickets | resolve the next decision, `/wayfinder` | yes, each decision is his |
 | grill | brief or issue names the idea; no spec, map or prototype yet | `/grill-with-docs` | yes |
 | prototype | unmerged `prototype/<name>` branch, or a handoff naming one | `/prototype`, then `/handoff` back | yes, to judge it |
-| spec | spec or PRD exists (issue or `docs/briefs/`), no child tickets | `/to-tickets` | no |
+| spec | spec or PRD exists (issue or `docs/briefs/`), no child tickets | list its external preconditions (below), then `/to-tickets` | no |
 | tickets | child tickets exist, none has a branch or PR | `/implement`, `/implement-spec` or `swarm` | no |
 | build | some tickets closed or in flight, some open | same as tickets | no |
 | QA | every ticket closed, or the goal PR open; no review verdict yet | `/code-review` + panel (step 5) | no |
@@ -67,6 +67,8 @@ The ladder: wayfind → grill → prototype → spec → tickets → build → Q
 | deploy | UAT passed and merged to the integration branch, promotion pending | hand the release to `release-manager` in its own session | yes, release is his call |
 
 *(Default: the evidence and waits-on-Matt columns are a starting rule, not settled design. Tune them by lesson.)*
+
+**External preconditions.** A spec lists every precondition outside the repo that the release needs: a DNS change, an account, a vendor approval. Each one names its owner and the check that proves it is done. A spec without that list stays on the spec rung; when there are none, the spec says `External preconditions: none`. The release manager copies the list into its ledger, and dispatches no session that depends on a precondition with no result unless Matt accepts the risk.
 
 When a release ledger is open (an issue labelled `release`), read its Sessions table before you start an audit or a review: a session that already holds the job has the answer, so read its result. Log a scope recommendation in the ledger as a **Waits on Matt** line that carries your recommended default; do not iterate it with the release manager. A change to a ticket's scope goes to the release manager's session by its address, so the ledger hears it.
 
@@ -101,7 +103,9 @@ If `graphify-out/.needs_update` exists, the last merge changed docs: add a line 
 
 ## 4. Report
 
-**To Matt, in the session.** Answer what he asked. "What's next?" gets the initiatives that do not wait on him, ranked by how close each is to deploy, then the ones that do, each with the move he has to make, then the agents in flight with any collision, and what you would defer. "Where are we with X?" gets that initiative's rung, the evidence, and the next move. When he says go, run the next skill here if its rung belongs to this session (Stance: keep this session on Matt's rungs). Otherwise hand him a **launch line**: the folder, a session name with the `<project> · <name>` address `ListAgents` will print for it, and a paste-ready opening prompt that names the skill and links the spec or tickets. Post the thread's claim before he starts it.
+**To Matt, in the session.** Answer what he asked. "What's next?" gets the initiatives that do not wait on him, ranked by how close each is to deploy, then the ones that do, each with the move he has to make, then the agents in flight with any collision, and what you would defer. "Where are we with X?" gets that initiative's rung, the evidence, and the next move. When he says go, run the next skill here if its rung belongs to this session (Stance: keep this session on Matt's rungs); for a user-only skill, hand him its command to run here (step 1). Otherwise hand him a **launch line**: the folder, a session name with the `<project> · <name>` address `ListAgents` will print for it, and a paste-ready opening prompt that names the skill and links the spec or tickets. Post the thread's claim before he starts it.
+
+**Open decisions go in one message.** Before the launch line for a swarm, send Matt one message that lists every decision its tickets leave open, each with its options and your default. The launch line follows his answers. Post each answer that overrides the spec as a comment on the spec, and link those comments in the opening prompt; the release manager copies them into the ledger's **Spec overrides**.
 
 **To the director** (when it dispatched you, or Matt asks for the roll-up): at most five lines, one per active initiative.
 
@@ -141,9 +145,9 @@ Matt can call a review at any point.
 
 [`SETUP.md`](SETUP.md): the brief, the panel's personas drafted with Matt, the Graphify hook, the lessons file and the vault page path. Run it once per repo, or again when the brief is missing.
 
-## 7. Close: two feedback loops
+## 7. Close: the handoff and two feedback loops
 
-**Name the close-out owner.** Before this session ends with a release or a thread still open, name who closes it — the release manager's session, another named session, or Matt — and write that on the initiative's line in the brief. A thread whose owner left is a thread nobody closes.
+**Leave the open work in the brief.** When this session ends with a release or a thread still open, its last turn writes three things on each open initiative's line in the brief: `open:` items, the `next:` move, and who `closes:` it (the release manager's session, another named session, or Matt). Commit it, as you commit a folded lesson. The next product lead and the release manager read the brief when they open (step 1), so this is how they pick the work up. What stays only in this session leaves with it, and a thread whose owner left is a thread nobody closes.
 
 When Matt corrects you, or a run ends with something to learn, write a lesson to `docs/product-lead/lessons.md` (shape in [`templates/lessons.md`](templates/lessons.md)). Lessons come from Matt's corrections, wrong rung inferences, panel picks he overrode, thresholds he tuned, and next moves he rejected. Skip runs with nothing to learn.
 
@@ -154,4 +158,4 @@ Each lesson is one of two scopes, tagged in the entry:
 
 The workbench is local and never pushed, so an entry can name private repos and real issues. Before you append, read the unfolded entries in that ledger (no `folded` mark). When the same lesson already came from another project, or two entries point at one line of the skill, propose folding it to Matt. On his yes, edit the skill on a feature branch in stonematt-skills, PR into `dev`, and mark each ledger entry `folded <sha>`.
 
-**Done when** each correction this session is a lesson, each `[project]` lesson is folded, each `[skill]` lesson is a workbench entry, or you've told Matt there were none.
+**Done when** each open initiative's line carries its open items, next move and close-out owner, each correction this session is a lesson, each `[project]` lesson is folded, each `[skill]` lesson is a workbench entry, or you've told Matt there were none.

@@ -27,13 +27,15 @@ A goal's parent spec or milestone is the goal, not a ticket: out of the queue, a
 
 Lanes do two jobs: they let tickets that cannot collide run at the same time, and they let the owner read the run as a few objectives. The **dependency graph** decides what can run together; lanes only label it. Build the graph, then draw the lanes on it.
 
-**Build the dependency graph.** Its nodes are the queued tickets. An edge says one ticket runs after another, and edges come from two sources.
+**Build the dependency graph.** Its nodes are the queued tickets. An edge says one ticket runs after another, and edges come from three sources.
 
 The first is declared dependencies. A goal's tickets carry `blocked-by` edges (`/to-tickets` writes them as native GitHub links; read them with `gh api repos/<owner>/<repo>/issues/<n>/dependencies/blocked_by`). Where a repo has no native edges, read the order from the ticket bodies and say so in the run log.
 
 The second is fence collisions. Map each queued ticket to the files it will edit — from the issue bodies and the code, not from whatever handoff sent you here. Confirm every absence a map agent reports with your own `git grep` before it goes into a brief or to the user; a map's "X doesn't exist" becomes a wrong brief. Two tickets that edit the same **fenced** file get an edge between them, in build order. In a queue swarm every file is fenced, because each ticket lands on the base branch alone. In a goal swarm the fence holds only files that cannot merge by rebase: a schema and its migrations, a lockfile, a generated file. Every other shared file is safe there: lanes rebase onto the goal branch before they hand back, and your gate run after each merge (step 4) catches the semantic breaks git merges clean.
 
 Test files collide as hard as source files, and the ones you will miss are the ones that never name your file: a shared test module, a fixture typed by an interface a ticket changes (grep the type name), an end-to-end spec elsewhere that finds the component by its role or visible text (grep the tests tree for its strings).
+
+The third is shared components. A ticket that builds or introduces a component other tickets will use — a helper, a type, an index, a UI component — gets an edge to every ticket that uses it or edits its files. It lands first; the rest build on what it leaves. Draw this edge in a goal swarm too, where those files are not fenced. A rebase merges the text there, but a lane that started before the component landed writes against the old shape.
 
 **Some changes cannot be fenced.** A rename, a signature change, a vocabulary fix touches every ticket's files at once. Give it an edge from every other ticket, so it runs last, on the merged result. A hub file that every ticket in a queue swarm touches needs no special case: its edges already chain those tickets in build order.
 
@@ -119,7 +121,7 @@ Merge, then resume that lane with `SendMessage` carrying the merge SHA; it picks
 
 **Keep the goal branch current with its base.** Other work lands on the base branch while the swarm runs, and a goal PR that is green against an old base breaks on landing. At each wave boundary — no lane between `ready-to-merge` and its merge — and before you mark the goal PR ready, check `git merge-base --is-ancestor origin/<base branch> origin/goal/<slug>`. If the base moved, merge it into the goal branch in your gate worktree, run the gates on that merge commit, and push only on green. A conflict or a red gate becomes a fix link, like any red merge.
 
-**Log every incident in the run log.** The skill improves only from what a run records. Append one line under `## Incidents` the moment each **incident** happens: a human had to act (merge, permission prompt, re-spec), a classifier denial (verbatim command), a stall and its salvage, an escalation, a merge conflict, a lane redone at step 5. Each lane completion notification carries `subagent_tokens`, `tool_uses` and `duration_ms` — copy them into the log when it lands, with the lane's model.
+**Log every incident in the run log.** The skill improves only from what a run records. Append one line under `## Incidents` the moment each **incident** happens: a human had to act (merge, permission prompt, re-spec), a classifier denial (verbatim command), a stall and its salvage, an escalation, a merge conflict, a lane redone at step 5. Copy each entry of a report's `brief_false` there too, as its own line naming the lane and issue: it is a statement your brief got wrong, and the next brief repeats it unless it is logged. Each lane completion notification carries `subagent_tokens`, `tool_uses` and `duration_ms` — copy them into the log when it lands, with the lane's model.
 
 **Done when** every unblocked lane is running, up to the profile's **Lanes at once**, the Lanes block matches what you launched, and the user has the table: which objective, which issues, which files, which order, which model.
 
