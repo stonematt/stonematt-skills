@@ -8,6 +8,8 @@ Three rules hold through every step:
 - **Stop means report.** A step that says stop ends the work there: log the run (step 7) and write the report (step 9).
 - **A denial is data.** See [Denials](#denials).
 
+In a cloud session (Claude Code on the web), `gh` porcelain is refused and only `gh api` works: read [`CLOUD.md`](CLOUD.md) first and use its REST equivalent for every `gh` command below. A refused porcelain command there is not a denial.
+
 ## 1. Identify the PR and probe the repo
 
 **Pick the PR.**

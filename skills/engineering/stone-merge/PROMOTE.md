@@ -2,6 +2,8 @@
 
 The promotion branch of [`AGENT.md`](AGENT.md), reached only when the user's invocation asked for a release. `dev` and the release branch are permanent: they are never deleted and only ever receive merges.
 
+In a cloud session, use the REST equivalents in [`CLOUD.md`](CLOUD.md), and read its Branches note before step 2.
+
 ## Steps
 
 ### 1. Find the release branch and the range

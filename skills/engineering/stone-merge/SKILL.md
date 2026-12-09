@@ -69,6 +69,10 @@ Read the denial text.
 
 A denial is data for the report. The merge stays with the agent or the user: a denied dispatch is never a reason to run the workflow inline or to re-cut the brief so that the merge lands in this session.
 
+## In a cloud session
+
+In Claude Code on the web the agent works from [`CLOUD.md`](CLOUD.md) as well as `AGENT.md`, because only `gh api` works there. The user has no terminal in the app, so a hand-back that gives them a `!gh pr merge …` command gives the GitHub UI step instead: open the PR and merge it with the subject the agent reported.
+
 ## Running inline
 
 Run inline only when this session has no `Agent` tool, or the user asked you to stay in this context. Read `AGENT.md` and follow it as both dispatcher and agent, logging `--merged-from main`.

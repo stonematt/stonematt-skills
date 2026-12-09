@@ -10,6 +10,11 @@ Consumers can check whether their install is current with `scripts/check-latest.
 
 ## [Unreleased]
 
+### Fixed
+- `stone-merge` and `stone-commit` work in cloud sessions, where only `gh api`
+  runs: `stone-merge/CLOUD.md` and `stone-commit/PR.md` give the REST
+  equivalent of each `gh` command. (#228)
+
 ## [0.7.0] - 2026-12-08
 
 ### Added
