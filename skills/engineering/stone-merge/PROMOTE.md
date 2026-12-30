@@ -17,7 +17,8 @@ Applies when the repo versions its releases: a `version` in its manifest, a `CHA
 
 - **Next version**, from the Conventional Commits in step 1's range, including branch commits under merge commits: `!` or `BREAKING CHANGE` → major, any `feat` → minor, otherwise patch. A `Release-As: X.Y.Z` footer wins.
 - Cut `release/vX.Y.Z` from `origin/dev`, commit the version bump and the new CHANGELOG section there (`chore(release): vX.Y.Z`), and push. That branch is the release PR's head in step 3, so one merge carries the code and its version.
-- After step 4's merge: `gh release create vX.Y.Z --target <merge-sha> --title vX.Y.Z --notes-file <the CHANGELOG section>`. Step 5 brings the release back into `dev`; then delete `release/vX.Y.Z`.
+- Step 5 tags the release, and step 6 brings it back into `dev`; then delete `release/vX.Y.Z`.
+- **A repo with its own version rule** (an ADR, `CLAUDE.md` or product brief that sets the number format, the bump PR or the tag) → follow that rule in place of the three bullets above. Step 5 still applies.
 
 **Repos on release-please:**
 
@@ -51,9 +52,27 @@ EOF
 gh pr merge <release-pr> --merge --subject "Merge dev: <title> (#<release-pr>)"
 ```
 
-**If this merge is denied**, stop before step 5 and say so plainly in the report: "release merge denied in the agent; the command is: …". The dispatcher runs that one command and resumes you with the merge SHA. On that message run steps 5 to 9, with `--merged-from main` in step 8. With no resume, steps 5 to 9 stay undone, and your report already says so.
+**If this merge is denied**, stop before step 5 and say so plainly in the report: "release merge denied in the agent; the command is: …". The dispatcher runs that one command and resumes you with the merge SHA. On that message run steps 5 to 10, with `--merged-from main` in step 9. With no resume, steps 5 to 10 stay undone, and your report already says so.
 
-### 5. Bring the release back into `dev`
+### 5. Tag the release
+
+Applies wherever step 2 does. Every release gets its tag, on the release branch's merge commit, after production is verified: the deploy has finished and the live version or page is the new one. When production is wrong, leave the release untagged and report it.
+
+- **CHANGELOG repo** → `gh release create vX.Y.Z --target <merge-sha> --title vX.Y.Z --notes-file <the CHANGELOG section>`.
+- **Any other versioned repo** → an annotated tag in the repo's own format:
+
+  ```bash
+  git tag -a v<version> <merge-sha> -m "Release <version>: <title> (#<release-pr>)"
+  git push origin refs/tags/v<version>
+  ```
+
+- **A job that tags the release** (release-please) → wait for it, and create nothing.
+
+Then check the release before this one: `git show <merge-sha>^1:VERSION`, or the repo's manifest. When its tag is missing on the remote, name it in the report.
+
+**Done when** `git ls-remote origin 'refs/tags/v<version>*'` lists the tag and it resolves to the commit it should name.
+
+### 6. Bring the release back into `dev`
 
 Merge the release branch's tip into `dev`, not the release PR's head branch (`release/vX.Y.Z`). The release merge commit exists only on `<release>`; merging its tip carries that commit into `dev`, so `<release>` is never ahead of `dev`. The PR's head is a throwaway branch at that tip, never `<release>` itself: a repo that deletes head branches on merge would delete the release branch.
 
@@ -68,18 +87,18 @@ gh pr merge <back-merge-pr> --merge --delete-branch --subject "Merge back-merge/
 
 **Done when** `git fetch origin && git rev-list --count origin/dev..origin/<release>` prints 0.
 
-### 6. Return to `dev`
+### 7. Return to `dev`
 
 `git checkout dev && git pull`.
 
-### 7. Sweep the staged labels
+### 8. Sweep the staged labels
 
 `gh issue list --repo <owner/repo> --state all --label "status: staged" --json number --jq '.[].number'`. For each issue whose PR is now in the release branch (`gh pr list --search "<N> in:body is:merged base:<release>"`): `gh issue edit <N> --remove-label "status: staged"`. An issue whose PR has not shipped keeps its label.
 
-### 8. Log the promotion
+### 9. Log the promotion
 
 Its own row: `--pr <release-pr> --base <release> --outcome merged --sha <sha> --checks pass --classifier none --merged-from subagent --note promotion`.
 
-### 9. Report
+### 10. Report
 
-Add to the `AGENT.md` report: "Merged to `<release>` (`<sha>`), back-merged into `dev` (`<sha>`). Stripped `status: staged` from N issues."
+Add to the `AGENT.md` report: "Merged to `<release>` (`<sha>`), tagged `v<version>`, back-merged into `dev` (`<sha>`). Stripped `status: staged` from N issues." When a versioned release has no tag, open the report with that.
