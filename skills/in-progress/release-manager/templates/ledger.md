@@ -53,6 +53,7 @@ Each item is the exact step or `!` command, with the SHA or host it needs.
 ## Close
 
 - [ ] Production verified: <URL, deployment id, result, date>
+- [ ] Release tagged: `v<version>` on `<sha>`, pushed
 - [ ] Spec closed, or each open child named as deferred
 - [ ] Product brief initiative line updated
 - [ ] Status page written

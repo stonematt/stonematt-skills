@@ -80,6 +80,7 @@ The merges, the release-head check and the production deploy stay in this sessio
 The release ends when every Close line is ticked:
 
 - Production verified: you checked it this session (step 4), and the ledger holds the URL, the deployment and the result.
+- The release is tagged on the release branch's merge commit, in the repo's own format, and the tag is on the remote. A repo that does not version its releases skips this line.
 - The spec and its child tickets are closed, or each open one is named as deferred with a reason.
 - The product brief's initiative line shows the release.
 - The status page is written (product-lead skill, step 4).
